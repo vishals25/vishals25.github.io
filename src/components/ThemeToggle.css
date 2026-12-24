@@ -1,0 +1,53 @@
+.theme-toggle__icon {
+  width: 22px;
+  height: 22px;
+  overflow: visible;
+}
+
+/* Sun: a disc with rays */
+.theme-toggle__disc {
+  fill: currentColor;
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 500ms var(--ease-out);
+}
+
+.theme-toggle__rays {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  transform-origin: 12px 12px;
+  transition: transform 500ms var(--ease-out), opacity 300ms var(--ease);
+}
+
+.theme-toggle__bite {
+  transform: translate(12px, -12px);
+  transition: transform 500ms var(--ease-out);
+}
+
+/* Moon: the disc grows, the rays fold away and a bite slides in */
+[data-theme='dark'] .theme-toggle__disc {
+  fill: var(--gold);
+  transform: scale(1.75);
+}
+
+[data-theme='dark'] .theme-toggle__rays {
+  opacity: 0;
+  transform: rotate(-60deg) scale(0.4);
+}
+
+[data-theme='dark'] .theme-toggle__bite {
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover .theme-toggle__rays {
+    transform: rotate(45deg);
+  }
+
+  [data-theme='dark'] .theme-toggle:hover .theme-toggle__rays {
+    transform: rotate(-60deg) scale(0.4);
+  }
+}

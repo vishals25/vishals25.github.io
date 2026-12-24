@@ -1,51 +1,151 @@
+/* Experience: a timeline that draws itself on scroll, with expandable roles.
+   Mobile first: rail on the left, entries stacked. From 900px the company and
+   period sit in a sticky column beside the scrolling details.
+   Royal gradient and gold fall back to existing tokens until the shared ones land. */
+
+#experience {
+  --xp-royal: var(--grad-royal, linear-gradient(135deg, var(--accent-hover), var(--accent)));
+  --xp-gold: var(--gold, var(--accent-text));
+}
+
+/* Frame: the shared .frame, with this section's padding */
+.xp__frame {
+  --frame-pad: clamp(28px, 5vw, 64px) clamp(12px, 4vw, 56px);
+}
+
+.xp__top {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+
+.xp__top .section-head {
+  justify-items: center;
+  margin-bottom: 0;
+  text-align: center;
+}
+
+.xp__head .label::after {
+  display: none;
+}
+
+.xp__all {
+  border-radius: var(--radius-pill);
+  min-height: 44px;
+  min-width: 8.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Timeline frame
+   -------------------------------------------------------------------------- */
 .xp {
+  --xp-rail-col: 28px;          /* width of the column that holds the markers */
+  --xp-rail-x: 10px;            /* centre of the line inside that column */
+  --xp-marker: 12px;
+  --xp-marker-top: 6px;         /* nudges the marker onto the first text line */
   position: relative;
+  display: grid;
+  gap: clamp(28px, 5vw, 44px);
+}
+
+/* The line: a faint track with a royal gradient fill scaled from the top */
+.xp__rail {
+  position: absolute;
+  top: calc(var(--xp-marker-top) + var(--xp-marker) / 2);
+  bottom: 0;
+  left: calc(var(--xp-rail-x) - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--border-strong);
+  pointer-events: none;
+}
+
+.xp__rail-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--xp-royal);
+  transform: scaleY(var(--xp-progress, 1));
+  transform-origin: 50% 0;
+  will-change: transform;
 }
 
 .xp__item {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
-  padding: 0 0 clamp(36px, 5vw, 48px) 24px;
+  grid-template-columns: var(--xp-rail-col) minmax(0, 1fr);
+  column-gap: 0;
+  row-gap: var(--space-3);
+  min-width: 0;
 }
 
-/* Timeline rail + node */
-.xp__item::before {
+/* Diamond marker: a hollow ring that fills with the royal gradient when the
+   line reaches it. The current role carries a thin gold outline. */
+.xp__marker {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  width: var(--xp-marker);
+  height: var(--xp-marker);
+  margin-top: var(--xp-marker-top);
+  margin-left: calc(var(--xp-rail-x) - var(--xp-marker) / 2);
+  border: 2px solid var(--border-strong);
+  border-radius: 3px;
+  background: var(--surface);
+  transform: rotate(45deg);
+  z-index: 1;
+}
+
+.xp__marker::after {
   content: '';
   position: absolute;
-  left: 3px;
-  top: 10px;
-  bottom: -10px;
-  width: 1px;
-  background: var(--border);
+  inset: -2px;
+  border-radius: inherit;
+  background: var(--xp-royal);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
 }
 
-.xp__item:last-child::before {
-  display: none;
-}
-
-.xp__item::after {
+.xp__item.is-current .xp__marker::before {
   content: '';
   position: absolute;
-  left: 0;
-  top: 6px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 1.5px solid var(--text-3);
+  inset: -7px;
+  border: 1px solid var(--xp-gold);
+  border-radius: 4px;
 }
 
-.xp__item:first-child::after {
-  border-color: var(--accent);
-  background: var(--accent);
+.xp--live .xp__marker:not(.is-reached)::after {
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+/* --------------------------------------------------------------------------
+   Company and period
+   -------------------------------------------------------------------------- */
+.xp__aside {
+  grid-column: 2;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
 }
 
 .xp__period {
   font-family: var(--font-mono);
   font-size: var(--fs-mono);
-  color: var(--text-2);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.7;
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.xp__company {
+  font-size: var(--fs-h3);
+  overflow-wrap: anywhere;
 }
 
 .xp__location {
@@ -53,138 +153,352 @@
   color: var(--text-3);
 }
 
+.xp__now {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+  padding-left: 3px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+/* --------------------------------------------------------------------------
+   The entry sheet
+   -------------------------------------------------------------------------- */
 .xp__body {
+  --xp-pad-x: clamp(16px, 2.6vw, 28px);
+  --xp-pad-top: 6px;
+  /* Open and close time; the component sets it per entry from the panel's height */
+  --xp-dur: 460ms;
+  grid-column: 2;
   min-width: 0;
+  padding: var(--xp-pad-top) var(--xp-pad-x) clamp(16px, 2.4vw, 24px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: border-color var(--dur) var(--ease);
 }
 
-.xp__company {
-  font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3rem);
-  overflow-wrap: anywhere;
+/* Thin gold line across the top of the current role */
+.xp__item.is-current .xp__body::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 28px;
+  right: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--xp-gold) 20%, var(--xp-gold) 80%, transparent);
+  pointer-events: none;
 }
 
-.xp__role {
+.xp .tag {
+  padding-inline: 11px;
+  border-radius: var(--radius-pill);
+}
+
+.xp__item[data-open='true'] .xp__body {
+  border-color: var(--border-strong);
+}
+
+.xp__toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 0;
+  text-align: left;
+  border-radius: var(--radius-sm);
+}
+
+/* The whole header row of the card toggles, out to its edges */
+.xp__toggle::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--xp-pad-top)) calc(-1 * var(--xp-pad-x)) 0;
+}
+
+.xp__toggle-text {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 10px;
-  margin-top: 2px;
-  font-weight: 500;
-  color: var(--accent);
+  min-width: 0;
+}
+
+.xp__title {
+  font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  color: var(--text);
+}
+
+.xp__chevron {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--text-2);
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.xp__chevron svg {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--xp-dur) var(--ease-in-out);
+}
+
+.xp__toggle[aria-expanded='true'] .xp__chevron {
+  border-color: transparent;
+  background: var(--accent);
+  background: var(--xp-royal);
+  color: var(--accent-ink);
+}
+
+.xp__toggle[aria-expanded='true'] .xp__chevron svg {
+  transform: rotate(180deg);
+}
+
+.xp__toggle:active .xp__chevron {
+  transform: scale(0.92);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .xp__toggle:hover .xp__chevron {
+    border-color: var(--text);
+    color: var(--text);
+  }
+
+  .xp__toggle[aria-expanded='true']:hover .xp__chevron {
+    border-color: transparent;
+    color: var(--accent-ink);
+  }
+
+  .xp__item:not([data-open='true']) .xp__body:hover {
+    border-color: var(--border-strong);
+  }
 }
 
 .xp__type {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 500;
-  letter-spacing: 0.04em;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 5px;
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   white-space: nowrap;
 }
 
-/* Role progression inside one company (promotion): each role gets its own bullets */
-.xp__roles {
-  display: grid;
-  gap: 22px;
-  margin-top: 18px;
-  padding: 0;
-  list-style: none;
-}
-
-.xp__roles-item {
-  position: relative;
-  padding-left: 20px;
-}
-
-.xp__roles-item::before {
-  content: '';
-  position: absolute;
-  left: 2px;
-  top: 0.55em;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  border: 1.5px solid var(--text-3);
-  background: var(--bg);
-}
-
-.xp__roles-item:first-child::before {
-  border-color: var(--accent);
-  background: var(--accent);
-}
-
-.xp__roles-item:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  left: 5px;
-  top: calc(0.55em + 9px);
-  bottom: -20px;
-  width: 1px;
-  background: var(--border);
-}
-
-.xp__roles-item .xp__role {
-  margin-top: 0;
-}
-
-.xp__roles-item .xp__highlights {
-  margin-top: 10px;
-}
-
 .xp__type--ft {
-  border-color: color-mix(in srgb, var(--success) 45%, var(--border));
-  background: color-mix(in srgb, var(--success) 12%, var(--surface));
+  background: var(--success-soft);
   color: var(--success);
 }
 
-.xp__roles-period {
+/* Intern to engineer, oldest to newest */
+.xp__path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-bottom: 10px;
   font-family: var(--font-mono);
   font-size: var(--fs-label);
-  font-weight: 400;
+  line-height: 1.5;
   color: var(--text-3);
 }
 
+.xp__path-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.xp__path-step:last-child {
+  color: var(--text);
+}
+
+.xp__path-arrow {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--accent-text);
+}
+
 .xp__summary {
-  margin-top: 12px;
+  max-width: 64ch;
   color: var(--text-2);
-  font-style: italic;
+}
+
+/* Expandable details: the row grows from 0fr to 1fr at the content's real
+   height (no max-height guess), and the content fades with it. The curve
+   starts and ends gently so a tall panel never lurches on the first frame.
+   Closed, the content is inert (in the markup) and hidden once it has shut. */
+.xp__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--xp-dur) var(--ease-in-out);
+}
+
+.xp__item[data-open='true'] .xp__panel {
+  grid-template-rows: 1fr;
+}
+
+.xp__panel-inner {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity calc(var(--xp-dur) * 0.6) var(--ease),
+    visibility 0s linear var(--xp-dur);
+}
+
+.xp__item[data-open='true'] .xp__panel-inner {
+  visibility: visible;
+  opacity: 1;
+  transition:
+    opacity calc(var(--xp-dur) * 0.7) var(--ease) calc(var(--xp-dur) * 0.2),
+    visibility 0s;
+}
+
+.xp__details {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
 }
 
 .xp__highlights {
+  max-width: 68ch;
+}
+
+/* --------------------------------------------------------------------------
+   Two steps inside one company
+   -------------------------------------------------------------------------- */
+.xp__steps {
   display: grid;
-  gap: 10px;
-  max-width: 72ch;
-  margin-top: 16px;
+  gap: var(--space-6);
   padding: 0;
   list-style: none;
 }
 
-.xp__highlights li {
+.xp__step {
   position: relative;
-  padding-left: 20px;
-  color: var(--text-2);
+  display: grid;
+  gap: 4px;
+  padding-left: 26px;
+  min-width: 0;
 }
 
-.xp__highlights li::before {
-  content: '';
+.xp__step-dot {
   position: absolute;
   left: 0;
-  top: 0.8em;
-  width: 8px;
-  height: 1.5px;
-  background: var(--text-3);
+  top: 1px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+  z-index: 1;
+}
+
+.xp__step-dot::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: var(--xp-royal);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+
+/* The earlier step keeps a hollow ring: the filled marker is the current step */
+.xp__step:not(:first-child) .xp__step-dot::after {
+  inset: 2px;
+  background: var(--border-strong);
+}
+
+.xp--live .xp__step-dot:not(.is-reached)::after {
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+/* Connector between the steps, dashed, running up to the promotion */
+.xp__step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 19px;
+  bottom: calc(-1 * var(--space-6) - 1px);
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, var(--border-strong) 0 5px, transparent 5px 10px);
+}
+
+.xp__step-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.xp__step-change {
+  color: var(--accent-text);
+}
+
+.xp__step-change::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}
+
+.xp__step-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 1.0625rem;
+}
+
+.xp__step-period {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.xp__step .xp__highlights {
+  margin-top: var(--space-3);
 }
 
 .xp__footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 24px;
-  margin-top: 18px;
+  justify-content: space-between;
+  gap: 8px 24px;
 }
 
 .xp__case {
@@ -192,15 +506,18 @@
   font-size: var(--fs-small);
 }
 
-/* Education */
+/* --------------------------------------------------------------------------
+   Education
+   -------------------------------------------------------------------------- */
 .xp__education {
-  margin-top: 8px;
+  margin-top: clamp(32px, 5vw, 56px);
   padding-top: 28px;
   border-top: 1px solid var(--border);
 }
 
 .xp__education .label {
   margin-bottom: 12px;
+  font-family: var(--font-mono);
 }
 
 .xp__edu {
@@ -229,33 +546,91 @@
 }
 
 .xp__edu-cgpa {
-  padding: 2px 8px;
-  border-radius: 6px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   white-space: nowrap;
 }
 
-@media (min-width: 760px) {
+/* --------------------------------------------------------------------------
+   Desktop: sticky company column | rail | details
+   -------------------------------------------------------------------------- */
+@media (min-width: 900px) {
+  .xp {
+    --xp-aside: clamp(220px, 24vw, 300px);
+    --xp-rail-col: 64px;
+    --xp-marker: 14px;
+    --xp-marker-top: 5px;
+    --xp-rail-x: calc(var(--xp-aside) + var(--xp-rail-col) / 2);
+    gap: clamp(40px, 5vw, 64px);
+  }
+
   .xp__item {
-    grid-template-columns: 190px minmax(0, 1fr);
-    gap: 32px;
+    grid-template-columns: var(--xp-aside) var(--xp-rail-col) minmax(0, 1fr);
+    align-items: start;
+    row-gap: 0;
+  }
+
+  .xp__aside {
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    top: calc(var(--nav-h) + var(--safe-top) + 28px);
+    justify-items: end;
+    text-align: right;
+    padding-bottom: 4px;
+  }
+
+  .xp__now {
+    flex-direction: row-reverse;
     padding-left: 0;
+    padding-right: 3px;
   }
 
-  .xp__item::before {
-    left: 213px;
-  }
-
-  .xp__item::after {
-    left: 210px;
+  .xp__marker {
+    grid-column: 2;
+    justify-self: center;
+    margin-left: 0;
   }
 
   .xp__body {
-    padding-left: 24px;
+    grid-column: 3;
+    grid-row: 1;
   }
 
-  .xp__meta {
-    text-align: right;
+  .xp__step {
+    padding-left: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Instant open and close: the final layout is there in the same frame */
+  .xp__panel,
+  .xp__panel-inner,
+  .xp__item[data-open='true'] .xp__panel-inner,
+  .xp__chevron svg {
+    transition: none;
+  }
+
+  .xp__toggle:active .xp__chevron {
+    transform: none;
+  }
+}
+
+@media print {
+  .xp__panel {
+    grid-template-rows: 1fr;
+  }
+
+  .xp__panel-inner {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .xp__all,
+  .xp__chevron {
+    display: none;
   }
 }

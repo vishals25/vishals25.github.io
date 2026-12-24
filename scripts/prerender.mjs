@@ -49,11 +49,11 @@ await writeFile(`${dist}index.html`, html);
 // 4. Route pages: same document, section-specific <title>; canonical stays the root URL
 const titleRe = /<title>([^<]*)<\/title>/;
 const baseTitle = html.match(titleRe)?.[1] ?? '';
-const siteName = baseTitle.split(/\s[–|-]\s/)[0] || 'Vishal S';
+const siteName = baseTitle.split(/\s[—–|-]\s/)[0] || 'Vishal S';
 let routeCount = 0;
 for (const { path, label } of SECTIONS) {
   if (!path) continue;
-  const routeHtml = html.replace(titleRe, `<title>${label} – ${siteName}</title>`);
+  const routeHtml = html.replace(titleRe, `<title>${label} — ${siteName}</title>`);
   await mkdir(`${dist}${path}`, { recursive: true });
   await writeFile(`${dist}${path}/index.html`, routeHtml);
   routeCount += 1;

@@ -1,100 +1,175 @@
+import { useRef, useState } from 'react';
+import SectionLink from './SectionLink';
+import { ArrowRightIcon } from './Icons';
+import useCountUp from '../hooks/useCountUp';
 import './About.css';
 
 const BASE = import.meta.env.BASE_URL;
 
-const FOCUS = [
-  {
-    title: 'Backend & APIs',
-    body: 'Rails, Django and FastAPI services over PostgreSQL: data models, migrations, auth flows and scheduled jobs.',
-  },
-  {
-    title: 'Production reliability',
-    body: 'Finding the edge case before users do. Debugging legacy code, hardening form flows and shipping safe, zero-downtime fixes.',
-  },
-  {
-    title: 'Cloud & delivery',
-    body: 'AWS (EC2, S3, RDS, ELB, CloudFront, Auto Scaling), Docker and Kubernetes with GitHub Actions and Argo CD for repeatable deploys.',
-  },
-  {
-    title: 'Applied AI',
-    body: 'LLM features with LangChain and the Claude API, and ML pipelines, like the autoencoder model behind my hornbill research.',
-  },
-];
+// "plain *emphasised* plain" -> text with one <em>
+function withEmphasis(text) {
+  return String(text ?? '')
+    .split('*')
+    .map((part, i) => (i % 2 === 1 ? <em key={i}>{part}</em> : part));
+}
+
+function Stat({ value, label, detail, index }) {
+  const ref = useCountUp(value);
+  return (
+    <li className="about__stat spotlight reveal" style={{ '--i': index }}>
+      <span ref={ref} className="stat__value about__stat-value">{value}</span>
+      <span className="about__stat-label">{label}</span>
+      {detail && <span className="about__stat-detail">{detail}</span>}
+    </li>
+  );
+}
 
 export default function About({ profile, education = [] }) {
+  const about = profile.about ?? {};
+  const blocks = about.blocks ?? [];
   const school = education[0];
+  const [active, setActive] = useState(0);
+  const tabRefs = useRef([]);
 
-  const facts = [
-    { term: 'Based in', value: profile.basedIn },
-    school && { term: 'Education', value: `B.E. Computer Science, ${school.institution} (${school.period})` },
-    school?.cgpa && { term: 'CGPA', value: school.cgpa },
-    { term: 'Currently', value: profile.availability },
+  const [cgpa, cgpaScale] = (school?.cgpa ?? '').split('/').map((s) => s.trim());
+  const stats = [
+    ...(about.stats ?? []),
+    profile.stack?.length && {
+      value: String(profile.stack.length),
+      label: about.stackStatLabel ?? 'Technologies in my core stack',
+      detail: about.stackStatDetail,
+    },
+    cgpa && {
+      value: cgpa,
+      label: cgpaScale ? `CGPA out of ${cgpaScale}` : 'CGPA',
+      detail: school.institution,
+    },
   ].filter(Boolean);
+
+  const onTabKeyDown = (e) => {
+    const last = blocks.length - 1;
+    let next = null;
+    if (e.key === 'ArrowRight') next = active === last ? 0 : active + 1;
+    else if (e.key === 'ArrowLeft') next = active === 0 ? last : active - 1;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = last;
+    if (next === null) return;
+    e.preventDefault();
+    setActive(next);
+    tabRefs.current[next]?.focus();
+  };
 
   return (
     <section id="about" className="section about" aria-labelledby="about-title">
-      <div className="container about__grid">
-        <div className="about__main">
-          <header className="section-head reveal">
-            <p className="label" data-index="01">About</p>
-            <h2 id="about-title">I like systems that keep working after they ship.</h2>
-          </header>
+      <div className="container">
+        <div className="frame about__frame about__spread">
+        <header className="section-head about__head reveal">
+          <p className="label" data-index="01">About</p>
+          <h2 id="about-title">
+            {withEmphasis(about.title ?? 'About me')}
+          </h2>
+        </header>
 
-          <div className="about__copy reveal">
-            <p>
-              I&rsquo;m a software engineer from {profile.basedIn} with a Computer Science degree
-              from {school?.institution ?? 'Coimbatore Institute of Technology'}. Today I&rsquo;m a
-              Software Development Engineer at Rootquotient Technologies, where I started as an
-              intern and now own production work on TRAF, a large enterprise Ruby on Rails pension
-              platform: authentication (MFA, Ping Identity), scheduled jobs, data-integrity fixes and
-              the application flows thousands of members rely on.
-            </p>
-            <p>
-              Before that I built ML models for conservation research at SACON and a Django + LLM
-              support platform at CloudTel. Outside work I run things on AWS (EC2, S3, RDS, ELB,
-              CloudFront, Auto Scaling) and keep a GitOps pipeline on Kubernetes, because I like
-              owning a service end to end, from schema to deploy.
-            </p>
-          </div>
+        <p className="about__statement reveal">
+          <span className="about__statement-lead">{about.statement ?? profile.headline}</span>{' '}
+          <span className="about__statement-rest">{about.summary ?? profile.summary}</span>
+        </p>
 
-          <ul className="about__focus" role="list">
-            {FOCUS.map(({ title, body }) => (
-              <li key={title} className="reveal">
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </li>
-            ))}
-          </ul>
+        <div className="about__aside reveal">
+          <figure className="about__print">
+            <span className="about__pin" aria-hidden="true" />
+            <picture>
+              <source type="image/webp" srcSet={`${BASE}me-sm.webp`} />
+              <img
+                className="about__photo"
+                src={`${BASE}me-sm.jpg`}
+                width="480"
+                height="600"
+                alt={`Portrait of ${profile.name}`}
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            {about.photoCaption && <figcaption className="about__caption">{about.photoCaption}</figcaption>}
+          </figure>
+
+          {school && (
+            <dl className="about__edu">
+              <dt className="label">Education</dt>
+              <dd>
+                <span className="about__edu-degree">{school.degree}</span>
+                <span className="about__edu-meta">{school.institution}</span>
+                <span className="about__edu-meta">
+                  {school.period}
+                  {school.cgpa && <> · <span className="about__edu-cgpa">CGPA {school.cgpa}</span></>}
+                </span>
+              </dd>
+            </dl>
+          )}
         </div>
 
-        <aside className="about__aside reveal" aria-label="Quick facts">
-          <picture>
-            <source
-              type="image/webp"
-              srcSet={`${BASE}me-sm.webp 480w, ${BASE}me.webp 800w`}
-              sizes="(min-width: 960px) 320px, (min-width: 600px) 240px, 45vw"
-            />
-            <img
-              className="about__photo"
-              src={`${BASE}me-sm.jpg`}
-              srcSet={`${BASE}me-sm.jpg 480w, ${BASE}me.jpg 800w`}
-              sizes="(min-width: 960px) 320px, (min-width: 600px) 240px, 45vw"
-              width="480"
-              height="600"
-              alt={`Portrait of ${profile.name}`}
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
-          <dl className="about__facts">
-            {facts.map(({ term, value }) => (
-              <div key={term}>
-                <dt className="label">{term}</dt>
-                <dd>{value}</dd>
+        {stats.length > 0 && (
+          <ul className="about__stats" role="list" aria-label="At a glance">
+            {stats.map((stat, i) => (
+              <Stat key={stat.label} index={i} {...stat} />
+            ))}
+          </ul>
+        )}
+
+        {blocks.length > 0 && (
+          <div className="about__blocks reveal">
+            <div className="about__tabs" role="tablist" aria-label="About me">
+              {blocks.map((block, i) => (
+                <button
+                  key={block.id}
+                  ref={(el) => {
+                    tabRefs.current[i] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`about-tab-${block.id}`}
+                  className="about__tab"
+                  aria-selected={i === active}
+                  aria-controls={`about-panel-${block.id}`}
+                  tabIndex={i === active ? 0 : -1}
+                  onClick={() => setActive(i)}
+                  onKeyDown={onTabKeyDown}
+                >
+                  {block.tab ?? block.label}
+                </button>
+              ))}
+            </div>
+
+            {blocks.map((block, i) => (
+              <div
+                key={block.id}
+                role="tabpanel"
+                id={`about-panel-${block.id}`}
+                aria-labelledby={`about-tab-${block.id}`}
+                className={`about__panel${i === active ? ' is-active' : ''}`}
+              >
+                <h3 className="label about__panel-label">{block.label}</h3>
+                <div className="about__panel-body">
+                  <ul className="bullets about__bullets">
+                    {block.items.map((item) => (
+                      <li key={item.lead}>
+                        <strong>{item.lead}</strong> {item.text}
+                      </li>
+                    ))}
+                  </ul>
+                  {block.cta && (
+                    <SectionLink to={block.cta.to} className="text-link about__cta">
+                      {block.cta.label}
+                      <ArrowRightIcon className="icon-arrow-e" aria-hidden="true" />
+                    </SectionLink>
+                  )}
+                </div>
               </div>
             ))}
-          </dl>
-        </aside>
+          </div>
+        )}
+
+        </div>
       </div>
     </section>
   );

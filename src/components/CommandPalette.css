@@ -1,0 +1,224 @@
+/* Native <dialog>: only style the open state so the closed one stays display: none */
+.palette {
+  width: min(620px, calc(100vw - 24px - var(--safe-left) - var(--safe-right)));
+  max-width: none;
+  max-height: min(560px, calc(100dvh - 24px - var(--safe-top) - var(--safe-bottom)));
+  margin: calc(clamp(12px, 11vh, 120px) + var(--safe-top)) auto auto;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.palette[open] {
+  display: flex;
+  animation: palette-in 220ms var(--ease-out);
+}
+
+.palette::backdrop {
+  background: rgb(0 0 0 / 0.5);
+  background: var(--scrim);
+  animation: palette-fade 220ms var(--ease-out);
+}
+
+/* The page behind must not scroll while the palette is open */
+html:has(.palette[open]) {
+  overflow: hidden;
+}
+
+.palette__panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.palette__search {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 6px 6px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.palette__search-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--text-3);
+}
+
+.palette__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 48px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 1.0625rem; /* 16px or more: no zoom on focus in iOS */
+  outline: none;
+}
+
+.palette__input::placeholder {
+  color: var(--text-3);
+  opacity: 1;
+}
+
+.palette__list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 8px 10px;
+  outline: none;
+}
+
+.palette__group + .palette__group {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+.palette__group-name {
+  padding: 10px 12px 6px;
+  font-size: 0.6875rem;
+}
+
+.palette__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  color: var(--text-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.palette__option-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text-2);
+}
+
+.palette__option-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.palette__option-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette__option-hint {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette__option-ext {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--text-3);
+}
+
+.palette__option[aria-selected='true'] {
+  background: var(--bg-2);
+  color: var(--text);
+}
+
+.palette__option[aria-selected='true'] .palette__option-icon {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.palette__option:active {
+  background: var(--accent-soft);
+}
+
+.palette__option.is-done {
+  color: var(--success);
+}
+
+.palette__option.is-done .palette__option-icon {
+  border-color: transparent;
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.palette__empty {
+  padding: 28px 16px 32px;
+  color: var(--text-3);
+  text-align: center;
+}
+
+.palette__foot {
+  display: none;
+  gap: 18px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-3);
+  font-size: var(--fs-label);
+}
+
+.palette__foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .palette__foot {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .palette {
+    margin-top: calc(10px + var(--safe-top));
+    max-height: min(70dvh, 560px);
+  }
+
+  .palette__option-hint {
+    max-width: 45%;
+  }
+}
+
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.985);
+  }
+}
+
+@keyframes palette-fade {
+  from {
+    opacity: 0;
+  }
+}

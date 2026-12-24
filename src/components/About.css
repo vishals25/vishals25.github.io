@@ -1,129 +1,424 @@
-.about__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(40px, 6vw, 72px);
+/* About: a framed spread. Centred title, a two-tone opening statement with a
+   pinned print of the portrait on the left, labelled blocks on the right and a
+   row of count-up stat cards underneath. One column on phones, where pill tabs
+   switch between the blocks to keep the section short.
+   The frame, kicker and heading fade are the shared ones (index.css). */
+
+.about {
+  --about-shadow:
+    0 1px 2px color-mix(in srgb, var(--accent) 8%, transparent),
+    0 18px 40px -22px color-mix(in srgb, var(--accent) 42%, transparent);
+  --about-shadow-lg:
+    0 2px 4px color-mix(in srgb, var(--accent) 8%, transparent),
+    0 30px 60px -28px color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
-.about__main {
+/* Frame: the shared .frame, with this section's padding */
+.about__frame {
+  --frame-pad: var(--space-6) var(--space-4);
+}
+
+.about__spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+/* Title: the shared .section-head; the spread's grid gap spaces it */
+.about__head {
+  margin-bottom: 0;
   min-width: 0;
 }
 
-.about__copy {
-  display: grid;
-  gap: 16px;
-  max-width: 62ch;
-  font-size: var(--fs-lead);
-  line-height: 1.65;
-  color: var(--text-2);
+/* Two-tone statement ------------------------------------------------------ */
+.about__statement {
+  font-size: clamp(1.375rem, 1.1rem + 1.3vw, 1.9375rem);
+  font-weight: 550;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
 }
 
-.about__copy p:first-child {
+.about__statement-lead {
   color: var(--text);
 }
 
-/* Focus areas: a simple list, one row per area */
-.about__focus {
-  display: grid;
-  margin-top: clamp(28px, 4vw, 40px);
-  border-top: 1px solid var(--border);
+.about__statement-rest {
+  color: var(--text-3);
 }
 
-.about__focus li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 4px 24px;
-  padding-block: 16px;
-  border-bottom: 1px solid var(--border);
-}
-
-.about__focus h3 {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 1rem;
-}
-
-.about__focus h3::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 1px;
-  background: var(--accent);
-  flex-shrink: 0;
-}
-
-.about__focus p {
-  color: var(--text-2);
-}
-
-@media (min-width: 600px) {
-  .about__focus li {
-    grid-template-columns: 200px minmax(0, 1fr);
-    align-items: baseline;
-  }
-}
-
-/* Aside */
+/* Pinned print + education ------------------------------------------------- */
 .about__aside {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 20px;
-  align-items: start;
+  grid-template-columns: minmax(0, 132px) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: center;
   min-width: 0;
+}
+
+.about__print {
+  position: relative;
+  padding: 6px 6px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--about-shadow-lg);
+  transform: rotate(-4deg);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.about__pin {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow:
+    inset 0 -2px 0 color-mix(in srgb, var(--text) 25%, transparent),
+    0 3px 5px color-mix(in srgb, var(--text) 30%, transparent);
 }
 
 .about__photo {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: 50% 25%;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
+  object-position: 50% 20%;
+  border-radius: 4px;
   background: var(--bg-2);
 }
 
-.about__facts {
+.about__caption {
+  padding: 6px 2px 7px;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  color: var(--text-3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about__print:hover {
+    transform: rotate(-1deg) scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__print,
+  .about__print:hover {
+    transform: rotate(-4deg);
+  }
+}
+
+.about__edu {
   display: grid;
-  gap: 14px;
+  gap: var(--space-2);
+  min-width: 0;
 }
 
-.about__facts dt {
+.about__edu dd {
+  display: grid;
+  gap: 2px;
+}
+
+.about__edu-degree {
   margin-bottom: 2px;
-}
-
-.about__facts dd {
-  margin: 0;
-  font-size: var(--fs-small);
-  line-height: 1.5;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
   color: var(--text);
 }
 
-@media (min-width: 600px) {
-  .about__aside {
-    grid-template-columns: 240px minmax(0, 1fr);
-    gap: 28px;
+.about__edu-meta {
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--text-3);
+}
+
+/* Stat cards -------------------------------------------------------------- */
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.about__stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--about-shadow);
+}
+
+.about__stat-value {
+  margin-bottom: var(--space-1);
+}
+
+.about__stat-label {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.about__stat-detail {
+  font-size: var(--fs-label);
+  line-height: 1.45;
+  color: var(--text-3);
+}
+
+/* Blocks ------------------------------------------------------------------ */
+.about__blocks {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.about__tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.about__tab {
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  font-size: var(--fs-small);
+  font-weight: 550;
+  line-height: 1.2;
+  color: var(--text-2);
+  white-space: nowrap;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.about__tab[aria-selected='true'] {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.about__tab:active {
+  transform: scale(0.97);
+}
+
+.about__tab:focus-visible {
+  border-radius: var(--radius-pill);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .about__tab:not([aria-selected='true']):hover {
+    border-color: var(--text);
+    color: var(--text);
   }
 }
 
-@media (min-width: 960px) {
-  .about__grid {
-    grid-template-columns: minmax(0, 1fr) 320px;
-    align-items: start;
+.about__panel {
+  display: none;
+  min-width: 0;
+}
+
+.about__panel.is-active {
+  display: block;
+  animation: about-panel-in var(--dur-slow) var(--ease-out) both;
+}
+
+/* The tab already names the panel on phones */
+.about__panel-label {
+  display: none;
+}
+
+.about__panel-body {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.about__bullets {
+  gap: var(--space-3);
+}
+
+.about__cta {
+  min-height: 44px;
+}
+
+@keyframes about-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
   }
 
-  .about__aside {
-    grid-template-columns: 1fr;
-    position: sticky;
-    top: calc(var(--nav-h) + 24px);
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-@media (max-width: 380px) {
-  .about__aside {
-    grid-template-columns: 1fr;
+/* Without scripting the tabs cannot switch: show every block instead */
+@media (scripting: none) {
+  .about__tabs {
+    display: none;
   }
 
-  .about__photo {
-    max-width: 220px;
+  .about__panel {
+    display: block;
+    animation: none;
   }
+
+  .about__panel + .about__panel {
+    margin-top: var(--space-5);
+  }
+
+  .about__panel-label {
+    display: block;
+    margin-bottom: var(--space-3);
+  }
+}
+
+/* Tablet ------------------------------------------------------------------ */
+@media (min-width: 640px) {
+  .about__frame {
+    --frame-pad: var(--space-7) var(--space-6);
+  }
+
+  .about__stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .about__stat {
+    padding: var(--space-5);
+  }
+
+  .about__aside {
+    grid-template-columns: minmax(0, 168px) minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .about__tabs {
+    max-width: 30rem;
+  }
+}
+
+/* Desktop: the spread, every block visible -------------------------------- */
+@media (min-width: 900px) {
+  .about__frame {
+    --frame-pad: var(--space-8) clamp(32px, 4.5vw, 64px);
+  }
+
+  .about__spread {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas:
+      'head head'
+      'statement blocks'
+      'aside blocks'
+      'stats blocks';
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: clamp(40px, 6vw, 88px);
+    row-gap: var(--space-7);
+  }
+
+  .about__head {
+    grid-area: head;
+    margin-bottom: var(--space-4);
+  }
+
+  .about__statement {
+    grid-area: statement;
+  }
+
+  .about__aside {
+    grid-area: aside;
+    align-self: start;
+    grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+  }
+
+  .about__stats {
+    grid-area: stats;
+    align-self: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about__blocks {
+    grid-area: blocks;
+    gap: 0;
+    align-content: start;
+  }
+
+  .about__tabs {
+    display: none;
+  }
+
+  .about__panel,
+  .about__panel.is-active {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--border);
+    animation: none;
+  }
+
+  .about__tabs + .about__panel {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .about__panel:last-child {
+    padding-bottom: 0;
+  }
+
+  .about__panel + .about__panel {
+    margin-top: 0;
+  }
+
+  .about__panel-label {
+    display: inline-flex;
+    justify-self: start;
+    margin: 0;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+}
+
+@media (max-width: 359px) {
+  .about__tab {
+    font-size: var(--fs-label);
+  }
+}
+
+@media print {
+  .about__tabs {
+    display: none;
+  }
+
+  .about__panel,
+  .about__panel-label {
+    display: block;
+  }
+}
+
+/* The figure stays whole: no slash or scale alone at the start of a line */
+.about__edu-cgpa {
+  white-space: nowrap;
 }

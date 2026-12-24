@@ -1,62 +1,527 @@
 {
-  "featured": {
-    "id": "project-hornbill",
-    "name": "Hornbill Habitat Suitability Modelling",
-    "type": "Machine learning · Research",
-    "context": "With SACON & Coimbatore Institute of Technology",
-    "date": "2025",
-    "summary": "An autoencoder-based pipeline that combines satellite imagery, climate records and GPS telemetry to map where two threatened hornbill species can thrive in Northeast India.",
-    "problem": "Conservation teams need to know which areas can support Great and Wreathed Hornbills, but the evidence is scattered across GPS telemetry, sightings, satellite imagery and climate records in different formats and resolutions.",
-    "implementation": [
-      "Cleaned and normalised telemetry and environmental features, then trained an autoencoder that compresses each location's conditions into a compact habitat signature.",
-      "Scored locations by similarity to known hornbill habitat, clustered the results into habitat zones, and used SHAP to explain which variables matter most.",
-      "Rendered suitability and movement maps with GeoPandas, Folium and Plotly for the ecologists."
-    ],
-    "metrics": [
-      {
-        "value": "87.5%",
-        "label": "Precision / recall / F1"
-      },
-      {
-        "value": "83.3%",
-        "label": "Accuracy"
-      },
-      {
-        "value": "4",
-        "label": "Habitat zones identified"
-      },
-      {
-        "value": "6",
-        "label": "Tagged birds analysed"
-      }
-    ],
-    "findings": [
-      "Humidity, dew point and temperature were the strongest drivers of suitability.",
-      "Priority conservation regions were mapped across Northeast India and the work was written up as a conference paper."
-    ],
-    "tech": [
-      "Python",
-      "TensorFlow / Keras",
-      "scikit-learn",
-      "SHAP",
-      "GeoPandas"
-    ],
-    "github": "https://github.com/vishals25/hornbill-suitability-analysis-using-autoencoders",
-    "link": ""
-  },
+  "filters": [
+    {
+      "id": "all",
+      "label": "All"
+    },
+    {
+      "id": "professional",
+      "label": "Professional"
+    },
+    {
+      "id": "personal",
+      "label": "Personal"
+    },
+    {
+      "id": "ai-ml",
+      "label": "AI and ML"
+    }
+  ],
   "projects": [
+    {
+      "id": "project-loan-management",
+      "name": "Micro-finance loan management system",
+      "kind": "professional",
+      "categories": [
+        "professional"
+      ],
+      "role": "Full-stack engineer, backend-leaning, agency team",
+      "summary": "I fixed how a lender’s system charges and reports repayments, and added cash handover tracking.",
+      "problem": "A lender’s field officers collect repayments in person, and every loan record has to stay correct through late charges, part-payments and back-dated entries. The system spans an API, an admin web app and a mobile app for field staff.",
+      "built": [
+        {
+          "lead": "Payment and charge rules",
+          "text": "A loan stays open until late-payment interest and the one-time penalty are both collected, and part-payments clear the oldest instalment first."
+        },
+        {
+          "lead": "Cash handover flow",
+          "text": "Field officers hand collected cash to a branch accountant, who acknowledges or rejects it, and the system keeps a cash position for each day."
+        },
+        {
+          "lead": "Faster, correct reports",
+          "text": "Branch reports count only that branch’s loans, and the longest report works through the records in batches instead of loading them all at once."
+        },
+        {
+          "lead": "Automated checks",
+          "text": "Each pull request runs the full test suite and a scan for leaked credentials, and staging deploys through one Dockerised workflow."
+        }
+      ],
+      "impact": [
+        {
+          "lead": "Reports that add up",
+          "text": "The transaction report no longer shows negative running balances, because entries are ordered by local day and then posting order."
+        },
+        {
+          "lead": "Safe data repairs",
+          "text": "Several fixes include a repair task for existing records that only previews its changes by default, plus automated tests."
+        },
+        {
+          "lead": "Credentials caught early",
+          "text": "Each pull request is scanned automatically for access tokens and hard-coded credentials."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "3",
+          "label": "Codebases: API, admin web app and mobile app"
+        },
+        {
+          "value": "2",
+          "label": "Automated checks on each pull request"
+        }
+      ],
+      "stack": [
+        "Ruby on Rails",
+        "PostgreSQL",
+        "Redis",
+        "Sidekiq",
+        "RSpec",
+        "React",
+        "TypeScript",
+        "Flutter",
+        "GitHub Actions",
+        "Docker"
+      ],
+      "links": {},
+      "confidentiality": "Client work, details generalised"
+    },
+    {
+      "id": "project-onboard-ai",
+      "name": "OnboardAI",
+      "kind": "personal",
+      "categories": [
+        "personal",
+        "ai-ml"
+      ],
+      "role": "Co-builder with one collaborator",
+      "summary": "An AI assistant prototype, built with one collaborator, that answers onboarding questions with sources.",
+      "problem": "Onboarding knowledge is spread across wiki pages and chat threads, so new joiners ask the same questions again. A plain chatbot would guess, so answers had to come from the team’s own content, run locally and show their sources.",
+      "built": [
+        {
+          "lead": "Two knowledge sources",
+          "text": "It reads wiki pages from Confluence and chat threads from Slack, and later wiki syncs fetch only what changed."
+        },
+        {
+          "lead": "Search by meaning",
+          "text": "Content is split into short passages and indexed on the same machine, so a question finds passages by meaning rather than exact words."
+        },
+        {
+          "lead": "Answers from passages",
+          "text": "A local Llama model, run through Ollama, writes each answer from the best-matching passages."
+        },
+        {
+          "lead": "Usable during refresh",
+          "text": "The index refreshes in background jobs behind a FastAPI service, so the Streamlit chat screen stays usable while it runs."
+        }
+      ],
+      "impact": [
+        {
+          "lead": "Answers carry sources",
+          "text": "Each answer links to the wiki page or chat thread it came from, so a reader can check it."
+        },
+        {
+          "lead": "Nothing leaves the machine",
+          "text": "The models that index content and write answers both run locally, and the app uses built-in sample data when no credentials are set."
+        },
+        {
+          "lead": "Built as a pair",
+          "text": "My collaborator wrote the first Slack source; I built the wiki source and the background jobs, and made both sources share one pipeline."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "2",
+          "label": "Knowledge sources: wiki and chat"
+        },
+        {
+          "value": "22",
+          "label": "Automated tests in the repository"
+        }
+      ],
+      "pipeline": [
+        {
+          "stage": "Ingest",
+          "detail": "Read wiki pages from Confluence and chat threads from Slack; later wiki syncs fetch only what changed."
+        },
+        {
+          "stage": "Chunk",
+          "detail": "Convert pages to plain text, group chat messages and split everything into short passages."
+        },
+        {
+          "stage": "Embed",
+          "detail": "Turn each passage into a vector with a local embedding model, so it can be matched by meaning."
+        },
+        {
+          "stage": "Store",
+          "detail": "Save the vectors and their source links in a Chroma index on disk."
+        },
+        {
+          "stage": "Retrieve",
+          "detail": "Find the passages closest to the question and drop any that are not relevant enough."
+        },
+        {
+          "stage": "Answer",
+          "detail": "A local Llama model writes the answer from those passages and returns it with links to every source."
+        }
+      ],
+      "stack": [
+        "Python",
+        "FastAPI",
+        "LangChain",
+        "Ollama",
+        "Chroma",
+        "Streamlit",
+        "pytest"
+      ],
+      "links": {},
+      "confidentiality": ""
+    },
+    {
+      "id": "project-residence-platform",
+      "name": "Student-housing residence platform",
+      "kind": "professional",
+      "categories": [
+        "professional"
+      ],
+      "role": "Full-stack engineer, agency team",
+      "summary": "I added rent calculation for stays that cross pricing plans and tied each tenancy agreement to its booking.",
+      "problem": "A student-housing operator runs applications, bookings, invoicing, payments and tenancy agreements through one API and four web apps. Long stays could cross from one pricing plan into the next, and agreements were tracked per resident instead of per booking.",
+      "built": [
+        {
+          "lead": "Multi-plan pricing",
+          "text": "Rent for a stay that crosses pricing plans is worked out in one place and used for check-in billing, monthly invoices, rebooking and quotes."
+        },
+        {
+          "lead": "Agreements per booking",
+          "text": "Extending, rebooking or re-dating a stay issues a new agreement with its rent schedule, and the old one is kept as superseded."
+        },
+        {
+          "lead": "Accurate statements",
+          "text": "Charges already posted stay on statements when a booking is cancelled, and invoice corrections go to the income account that holds the invoice."
+        },
+        {
+          "lead": "Recovered web app",
+          "text": "One staff web app had no source repository, so I rebuilt it from the deployed build and gave all five codebases one release process."
+        }
+      ],
+      "impact": [
+        {
+          "lead": "Stays must be covered",
+          "text": "A booking is blocked when no active pricing plan covers the requested dates."
+        },
+        {
+          "lead": "Tests around money",
+          "text": "I wrote or changed 24 backend test files covering pricing, check-in, invoicing, rebooking and agreements."
+        },
+        {
+          "lead": "No stale deploys",
+          "text": "The web apps are built so that a deploy cannot leave visitors on a cached old version."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "293",
+          "label": "Backend tests in the 24 test files I wrote or changed"
+        },
+        {
+          "value": "36",
+          "label": "Backend pull requests merged"
+        }      ],
+      "stack": [
+        "REST API",
+        "MySQL",
+        "Queued jobs",
+        "Payments integration",
+        "E-signature integration",
+        "Automated tests",
+        "React",
+        "TypeScript"
+      ],
+      "links": {},
+      "confidentiality": "Client work, details generalised"
+    },
+    {
+      "id": "project-legal-documents",
+      "name": "Legal document platform for funds",
+      "kind": "professional",
+      "categories": [
+        "professional"
+      ],
+      "role": "Backend engineer, agency team",
+      "summary": "I tightened access control and request handling on a legal platform after an external security review.",
+      "problem": "Funds, their counterparties and a legal-services team share agreements and key terms on one platform. An external review asked for tighter access control and request handling, and the framework was behind on security patches.",
+      "built": [
+        {
+          "lead": "Role and access checks",
+          "text": "The API checks who may assign which role when users are managed, covered by automated tests."
+        },
+        {
+          "lead": "Rate limits",
+          "text": "Sign-in, one-time-code and other heavy requests are rate limited."
+        },
+        {
+          "lead": "Trusted origins only",
+          "text": "The API accepts browser requests only from an approved list of sites, with tests for allowed and blocked origins."
+        },
+        {
+          "lead": "Framework security patch",
+          "text": "I upgraded Rails and its web server to patch releases that clear published security advisories."
+        }
+      ],
+      "impact": [
+        {
+          "lead": "Tests with every change",
+          "text": "Each of the four changes ships with its own tests, and tests make up most of the code added."
+        },
+        {
+          "lead": "Duplicate users stopped",
+          "text": "Updating a counterparty user no longer creates a duplicate user or ignores the status field."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "4",
+          "label": "Security changes, each with its own tests"
+        },
+        {
+          "value": "3",
+          "label": "User groups sharing the platform"
+        }
+      ],
+      "stack": [
+        "Ruby on Rails",
+        "PostgreSQL",
+        "Redis",
+        "Sidekiq",
+        "Rack::Attack",
+        "RSpec",
+        "React",
+        "TypeScript"
+      ],
+      "links": {},
+      "confidentiality": "Client work, details generalised"
+    },
+    {
+      "id": "project-legal-staffing",
+      "name": "Legal staffing back office",
+      "kind": "professional",
+      "categories": [
+        "professional"
+      ],
+      "role": "Backend engineer, agency team",
+      "summary": "I prepared a search engine upgrade and handled attachments with missing files.",
+      "problem": "A back office that matches legal consultants to client work depended on an old search engine version. Some attachments also pointed at files that were no longer in storage, which caused server errors.",
+      "built": [
+        {
+          "lead": "Search upgrade path",
+          "text": "I upgraded the search library and converted the index definitions so the app can talk to OpenSearch, the replacement for its old Elasticsearch version."
+        },
+        {
+          "lead": "Missing-file handling",
+          "text": "A missing file shows an alert or a placeholder instead of a server error, and background jobs stop retrying and report a warning."
+        }
+      ],
+      "impact": [
+        {
+          "lead": "A planned switch",
+          "text": "With the groundwork done, moving to OpenSearch is a planned switch rather than a rewrite; the cutover itself was not part of my work."
+        }
+      ],
+      "metrics": [],
+      "stack": [
+        "Ruby on Rails",
+        "PostgreSQL",
+        "Elasticsearch",
+        "OpenSearch",
+        "Chewy",
+        "Sidekiq",
+        "RSpec"
+      ],
+      "links": {},
+      "confidentiality": "Client work, details generalised"
+    },
+    {
+      "id": "project-pension-services",
+      "name": "Pension services platform",
+      "kind": "professional",
+      "categories": [
+        "professional"
+      ],
+      "role": "Software development engineer, intern then full-time",
+      "summary": "On a pension fund’s application platform, my redesigned flow cut incomplete submissions by over 75%.",
+      "problem": "Thousands of members of a teachers’ pension fund apply for pensions and register online through three Rails apps in front of a legacy system of record. Changes are made inside a locked-down on-premise environment, reached over VPN and remote desktop.",
+      "built": [
+        {
+          "lead": "Pension application flow",
+          "text": "I redesigned the pension-application flow with targeted UX improvements and resolved edge cases in it and in online registration."
+        },
+        {
+          "lead": "Sign-in and scheduling",
+          "text": "I delivered production features for scheduled jobs, multi-factor authentication (MFA) and sign-in through Ping Identity."
+        },
+        {
+          "lead": "Single sign-on analysis",
+          "text": "I contributed to the move to single sign-on by documenting the sign-in, session and sign-out flows and the background jobs it affects."
+        },
+        {
+          "lead": "Containerised development",
+          "text": "I helped set up the project’s initial move to Docker, so development runs in containers."
+        }
+      ],
+      "impact": [
+        {
+          "lead": "Fewer incomplete submissions",
+          "text": "The redesigned flow cut partial and incomplete submissions by over 75%."
+        },
+        {
+          "lead": "Consistent registration data",
+          "text": "I removed a database inconsistency where pre-approval registrations were kept alongside approved user records."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "75%+",
+          "label": "Fewer partial and incomplete submissions"
+        },
+        {
+          "value": "3",
+          "label": "Rails apps in the platform"
+        }
+      ],
+      "stack": [
+        "Ruby on Rails",
+        "Docker",
+        "OIDC single sign-on",
+        "MFA",
+        "Ping Identity",
+        "Cron"
+      ],
+      "links": {},
+      "confidentiality": "Client work, details generalised"
+    },
+    {
+      "id": "project-hornbill",
+      "name": "Hornbill habitat suitability modelling",
+      "kind": "personal",
+      "categories": [
+        "personal",
+        "ai-ml"
+      ],
+      "role": "Machine-learning research with SACON and Coimbatore Institute of Technology",
+      "summary": "A machine-learning model that maps where two threatened hornbill species can thrive in Northeast India.",
+      "problem": "Conservation teams need to know which areas can support Great and Wreathed Hornbills. The evidence is scattered across GPS telemetry, sightings, satellite imagery and climate records in different formats and resolutions.",
+      "built": [
+        {
+          "lead": "Habitat signatures",
+          "text": "I cleaned and normalised the tracking and environmental data, then trained an autoencoder that compresses each location’s conditions into a compact habitat signature."
+        },
+        {
+          "lead": "Scoring and explanation",
+          "text": "I scored locations by similarity to known hornbill habitat, grouped them into habitat zones and used SHAP to show which variables matter most."
+        },
+        {
+          "lead": "Maps for ecologists",
+          "text": "I produced suitability and movement maps for the centre’s ecologists."
+        }
+      ],
+      "impact": [
+        {
+          "lead": "Main drivers found",
+          "text": "Humidity, dew point and temperature were the strongest drivers of suitability."
+        },
+        {
+          "lead": "Priority regions mapped",
+          "text": "Priority conservation regions were mapped across Northeast India, and the work was written up as a conference paper."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "87.5%",
+          "label": "Precision, recall and F1 score"
+        },
+        {
+          "value": "83.3%",
+          "label": "Accuracy"
+        },
+        {
+          "value": "4",
+          "label": "Habitat zones identified"
+        },
+        {
+          "value": "6",
+          "label": "Tagged birds analysed"
+        }
+      ],
+      "pipeline": [
+        {
+          "stage": "Ingest",
+          "detail": "Gather GPS telemetry, sightings, satellite imagery and climate records."
+        },
+        {
+          "stage": "Clean",
+          "detail": "Clean and normalise the tracking and environmental data."
+        },
+        {
+          "stage": "Encode",
+          "detail": "Train an autoencoder that compresses each location’s conditions into a habitat signature."
+        },
+        {
+          "stage": "Score",
+          "detail": "Score locations by similarity to known hornbill habitat and group them into habitat zones."
+        },
+        {
+          "stage": "Explain",
+          "detail": "Use SHAP to show which variables matter most."
+        },
+        {
+          "stage": "Map",
+          "detail": "Render suitability and movement maps with GeoPandas, Folium and Plotly for the ecologists."
+        }
+      ],
+      "stack": [
+        "Python",
+        "TensorFlow / Keras",
+        "scikit-learn",
+        "SHAP",
+        "GeoPandas"
+      ],
+      "links": {
+        "github": "https://github.com/vishals25/hornbill-suitability-analysis-using-autoencoders"
+      },
+      "confidentiality": ""
+    },
     {
       "id": "project-socio-api",
       "name": "Socio API",
-      "type": "Backend API",
-      "date": "2024",
-      "summary": "A REST API for a social-media backend: accounts, posts and comments with authenticated create, update and delete.",
-      "decisions": [
-        "FastAPI with typed request/response schemas, so OpenAPI docs are generated at /docs",
-        "SQLAlchemy ORM on PostgreSQL, with every schema change versioned as an Alembic migration",
-        "Auth-protected write endpoints, covered by a pytest suite"
+      "kind": "personal",
+      "categories": [
+        "personal"
       ],
-      "tech": [
+      "role": "Solo project, backend API",
+      "summary": "A backend API for a social app: accounts, posts and comments, with writes limited to signed-in users.",
+      "problem": "A social app needs accounts, posts and comments behind an API where only signed-in users can write.",
+      "built": [
+        {
+          "lead": "Typed requests and responses",
+          "text": "FastAPI checks every request and response against typed schemas."
+        },
+        {
+          "lead": "Versioned database changes",
+          "text": "Every change to the PostgreSQL schema is a versioned Alembic migration."
+        },
+        {
+          "lead": "Protected writes",
+          "text": "Creating, editing and deleting require a signed-in user, and a pytest suite covers these endpoints."
+        }
+      ],
+      "impact": [
+        {
+          "lead": "Docs from code",
+          "text": "The API’s documentation page is generated from the typed schemas, so the API documents itself."
+        }
+      ],
+      "metrics": [],
+      "stack": [
         "Python",
         "FastAPI",
         "SQLAlchemy",
@@ -64,50 +529,96 @@
         "PostgreSQL",
         "pytest"
       ],
-      "github": "https://github.com/vishals25/socio-api",
-      "link": ""
+      "links": {
+        "github": "https://github.com/vishals25/socio-api"
+      },
+      "confidentiality": ""
     },
     {
       "id": "project-fun-gram",
       "name": "Fun-Gram",
-      "type": "Full-stack web app",
-      "date": "2025",
-      "summary": "An Instagram-style social app with sign-up, image posts, likes, comments and editable profiles.",
-      "decisions": [
-        "Firebase Auth, Firestore and Storage instead of a custom server, keeping the app serverless",
-        "Firestore real-time listeners so likes and comments update live without polling",
-        "Responsive React UI built with Chakra UI and deployed on Firebase Hosting"
+      "kind": "personal",
+      "categories": [
+        "personal"
       ],
-      "tech": [
+      "role": "Solo project, full-stack web app",
+      "summary": "An Instagram-style photo-sharing app with live likes and comments, built without a server of my own.",
+      "problem": "I wanted a photo-sharing app with live likes and comments without running a server of my own.",
+      "built": [
+        {
+          "lead": "No custom server",
+          "text": "Firebase handles sign-in, data and image storage in place of a custom backend."
+        },
+        {
+          "lead": "Live updates",
+          "text": "Likes and comments appear as they happen through Firestore’s real-time listeners, without polling."
+        },
+        {
+          "lead": "Responsive interface",
+          "text": "The React interface, built with Chakra UI, adapts to phones and desktops and is hosted on Firebase."
+        }
+      ],
+      "impact": [
+        {
+          "lead": "No server to run",
+          "text": "With sign-in, data, storage and hosting all on Firebase, the app runs without a server of my own."
+        }
+      ],
+      "metrics": [],
+      "stack": [
         "React",
         "Vite",
         "Chakra UI",
         "Firebase",
         "Firestore"
       ],
-      "github": "https://github.com/vishals25/fun-gram",
-      "link": ""
+      "links": {
+        "github": "https://github.com/vishals25/fun-gram"
+      },
+      "confidentiality": ""
     },
     {
       "id": "project-easy-kart",
       "name": "Easy-Kart",
-      "type": "E-commerce platform",
-      "date": "2024",
-      "summary": "A Django storefront with product search and filtering, a cart, and checkout through Stripe.",
-      "decisions": [
-        "Payments delegated to Stripe rather than handled by the app",
-        "Django auth for registration and login; Django admin for products, categories and orders",
-        "Server-rendered templates with Tailwind CSS on SQLite"
+      "kind": "personal",
+      "categories": [
+        "personal"
       ],
-      "tech": [
+      "role": "Solo project, e-commerce platform",
+      "summary": "An online store built with Django: product search, a cart, and checkout that hands payment to Stripe.",
+      "problem": "A small store needs search, a cart, checkout and a way to manage products and orders, without the app handling payments itself.",
+      "built": [
+        {
+          "lead": "Checkout through Stripe",
+          "text": "Payment is handed to Stripe at checkout rather than handled by the app."
+        },
+        {
+          "lead": "Accounts and admin",
+          "text": "Django’s built-in tools cover registration, sign-in and an admin area for products, categories and orders."
+        },
+        {
+          "lead": "Server-rendered pages",
+          "text": "Pages are rendered on the server from Django templates and styled with Tailwind CSS."
+        }
+      ],
+      "impact": [
+        {
+          "lead": "Payments stay outside",
+          "text": "Checkout runs through Stripe, so the app does not process payments itself."
+        }
+      ],
+      "metrics": [],
+      "stack": [
         "Python",
         "Django",
         "Stripe",
         "SQLite",
         "Tailwind CSS"
       ],
-      "github": "https://github.com/vishals25/easy-kart",
-      "link": ""
+      "links": {
+        "github": "https://github.com/vishals25/easy-kart"
+      },
+      "confidentiality": ""
     }
   ]
 }

@@ -11,7 +11,6 @@ export const SECTIONS = [
   { path: 'projects', id: 'projects', label: 'Projects' },
   { path: 'skills', id: 'skills', label: 'Skills' },
   { path: 'achievements', id: 'achievements', label: 'Achievements' },
-  { path: 'activity', id: 'activity', label: 'Activity' },
   { path: 'contact', id: 'contact', label: 'Contact' },
 ];
 

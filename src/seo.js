@@ -50,13 +50,14 @@ export function structuredData() {
     knowsAbout,
   };
 
-  const works = [projects.featured, ...projects.projects].filter(Boolean).map((p) => ({
-    '@type': 'SoftwareSourceCode',
+  // Personal projects have a public repository; client work is listed as a plain creative work.
+  const works = (projects.projects ?? []).map((p) => ({
+    '@type': p.links?.github ? 'SoftwareSourceCode' : 'CreativeWork',
     name: p.name,
     description: p.summary,
-    url: `${SITE_URL}#${p.id}`,
-    ...(p.github ? { codeRepository: p.github } : {}),
-    programmingLanguage: p.tech?.[0],
+    url: `${SITE_URL}projects#${p.id}`,
+    ...(p.links?.github ? { codeRepository: p.links.github, programmingLanguage: p.stack?.[0] } : {}),
+    keywords: p.stack?.join(', '),
     author: { '@id': `${SITE_URL}#person` },
   }));
 

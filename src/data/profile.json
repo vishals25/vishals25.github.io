@@ -1,8 +1,8 @@
 {
   "name": "Vishal S",
   "role": "Software Engineer",
-  "headline": "I build reliable backend systems, web applications, and AI‑powered tools.",
-  "summary": "Backend-leaning engineer working mostly in Ruby and Python — Ruby on Rails, Django and FastAPI on top of PostgreSQL, shipped with Docker and AWS. Currently a Software Development Engineer at Rootquotient Technologies, building and hardening a large enterprise Rails platform in production.",
+  "headline": "I build backend systems for finance and operations teams, and AI tools that cite their sources.",
+  "summary": "At Rootquotient Technologies I work on client platforms in lending, student housing, legal and pensions, mostly in Ruby and Python with React on the frontend. On the side I build AI assistants that answer from a team’s own documents.",
   "stack": [
     "Ruby on Rails",
     "Python",
@@ -10,7 +10,9 @@
     "FastAPI",
     "PostgreSQL",
     "AWS",
-    "Docker"
+    "Docker",
+    "React",
+    "LangChain"
   ],
   "availability": "SDE at Rootquotient Technologies · open to new opportunities",
   "basedIn": "Coimbatore, India",
@@ -22,5 +24,96 @@
   "linkedin": "https://www.linkedin.com/in/vishals25",
   "leetcode": "",
   "resumeLink": "resume.pdf",
-  "contactFormEndpoint": ""
+  "contactFormEndpoint": "",
+  "about": {
+    "title": "The short *version*",
+    "statement": "I like systems that keep working after they ship.",
+    "summary": "I’m a backend-leaning software engineer at Rootquotient Technologies, working mostly in Ruby and Python on client platforms in lending, housing, legal and pensions.",
+    "stats": [
+      {
+        "value": "5",
+        "label": "Client platforms",
+        "detail": "Lending, housing, legal and pensions"
+      },
+      {
+        "value": "3",
+        "label": "Internships before going full-time",
+        "detail": "Product, research and support tooling"
+      }
+    ],
+    "stackStatLabel": "Technologies in my core stack",
+    "stackStatDetail": "Ruby and Python first",
+    "blocks": [
+      {
+        "id": "do",
+        "label": "What I do",
+        "tab": "What I do",
+        "items": [
+          {
+            "lead": "Backend and APIs.",
+            "text": "I build the services behind web and mobile apps, mostly with Rails, Django and FastAPI on PostgreSQL."
+          },
+          {
+            "lead": "Money and ledgers.",
+            "text": "Payments, charges, settlements and invoices that have to add up, plus safe repairs for the records that did not."
+          },
+          {
+            "lead": "Security hardening.",
+            "text": "Access checks, rate limits and security patches after an external review, each with tests."
+          },
+          {
+            "lead": "AI that cites sources.",
+            "text": "OnboardAI, built with one collaborator, answers questions from a team’s wiki and chat on local models and links every source."
+          }
+        ]
+      },
+      {
+        "id": "how",
+        "label": "How I work",
+        "tab": "How I work",
+        "items": [
+          {
+            "lead": "Tests with the fix.",
+            "text": "A bug fix goes out with tests, so the same bug does not come back."
+          },
+          {
+            "lead": "Dry run first.",
+            "text": "My data repair tasks only preview their changes by default, so nothing is altered until the preview looks right."
+          },
+          {
+            "lead": "Checks before merge.",
+            "text": "I set up pipelines that run the full test suite and a scan for leaked credentials on every pull request."
+          },
+          {
+            "lead": "Across teams.",
+            "text": "In a locked-down on-premise setup, I worked with database, infrastructure and DevOps owners to get fixes out."
+          }
+        ]
+      },
+      {
+        "id": "next",
+        "label": "What I’m looking for",
+        "tab": "Looking for",
+        "items": [
+          {
+            "lead": "New opportunities.",
+            "text": "I’m a Software Development Engineer at Rootquotient Technologies and open to new roles."
+          },
+          {
+            "lead": "Backend-leaning work.",
+            "text": "Ruby or Python services where correct data, tests and automated checks are part of the job."
+          },
+          {
+            "lead": "Applied AI.",
+            "text": "AI features that answer from real documents and show their sources, like the ones I build on the side."
+          }
+        ],
+        "cta": {
+          "label": "Get in touch",
+          "to": "contact"
+        }
+      }
+    ],
+    "photoCaption": "Coimbatore, India"
+  }
 }

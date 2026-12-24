@@ -1,34 +1,72 @@
 {
-  "note": "Highlighted items are my core stack.",
+  "note": "Filled pills mark what I use most.",
   "groups": [
     {
       "label": "Languages",
-      "items": ["Python", "Ruby", "JavaScript", "TypeScript", "SQL", "C", "R"],
+      "items": [
+        "Python",
+        "Ruby",
+        "JavaScript",
+        "TypeScript",
+        "SQL",
+        "C",
+        "R"
+      ],
       "core": ["Python", "Ruby", "SQL"]
     },
     {
       "label": "Backend",
-      "items": ["Ruby on Rails", "Django", "FastAPI", "Flask", "Node.js", "SQLAlchemy", "Alembic", "REST APIs"],
+      "items": [
+        "Ruby on Rails",
+        "Django",
+        "FastAPI",
+        "Flask",
+        "Node.js",
+        "Sidekiq",
+        "SQLAlchemy",
+        "Alembic",
+        "REST APIs",
+        "RSpec",
+        "pytest"
+      ],
       "core": ["Ruby on Rails", "Django", "FastAPI"]
     },
     {
       "label": "Frontend",
-      "items": ["React", "HTML & CSS", "Tailwind CSS", "Chakra UI", "AngularJS", "Streamlit"],
+      "items": [
+        "React",
+        "Ant Design",
+        "HTML & CSS",
+        "Tailwind CSS",
+        "Chakra UI",
+        "Flutter (mobile)",
+        "Streamlit"
+      ],
       "core": ["React"]
     },
     {
       "label": "Databases",
-      "items": ["PostgreSQL", "MySQL", "SQLite", "Firestore", "Pinecone (vector DB)"],
+      "items": [
+        "PostgreSQL",
+        "MySQL",
+        "SQLite",
+        "Redis",
+        "OpenSearch / Elasticsearch",
+        "Firestore",
+        "Chroma (vector DB)",
+        "Pinecone (vector DB)"
+      ],
       "core": ["PostgreSQL"]
     },
     {
-      "label": "AI / ML",
+      "label": "AI and ML",
       "items": [
         "LangChain",
+        "RAG",
         "Claude API",
-        "LLMs (LLaMA 2, Claude)",
+        "Ollama (local LLMs)",
+        "LLMs (Llama 2, Claude)",
         "Model Context Protocol",
-        "Pinecone",
         "Hugging Face",
         "scikit-learn",
         "TensorFlow / Keras",
@@ -39,21 +77,46 @@
         "SHAP",
         "GeoPandas"
       ],
-      "core": ["LangChain", "Claude API", "scikit-learn"]
+      "core": ["LangChain", "RAG", "Claude API", "scikit-learn"]
     },
     {
       "label": "Cloud (AWS)",
-      "items": ["EC2", "S3", "RDS", "Elastic Load Balancing (ELB)", "CloudFront", "Auto Scaling", "DigitalOcean"],
+      "items": [
+        "EC2",
+        "S3",
+        "RDS",
+        "Elastic Load Balancing (ELB)",
+        "CloudFront",
+        "Auto Scaling"
+      ],
       "core": ["EC2", "S3", "RDS"]
     },
     {
       "label": "Infra & CI/CD",
-      "items": ["Kubernetes", "GitHub Actions", "Argo CD", "Kustomize", "Trivy", "OpenVPN"],
+      "items": [
+        "Kubernetes",
+        "GitHub Actions",
+        "Docker Compose",
+        "Argo CD",
+        "Kustomize",
+        "Trivy",
+        "OpenVPN",
+        "DigitalOcean"
+      ],
       "core": ["GitHub Actions"]
     },
     {
       "label": "DevOps & tools",
-      "items": ["Docker", "Git", "GitHub", "GitLab", "Azure DevOps", "Jira", "Firebase", "Claude Code"],
+      "items": [
+        "Docker",
+        "Git",
+        "GitHub",
+        "GitLab",
+        "Azure DevOps",
+        "Jira",
+        "Firebase",
+        "Claude Code"
+      ],
       "core": ["Docker", "Git"]
     }
   ]

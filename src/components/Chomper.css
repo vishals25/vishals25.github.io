@@ -1,0 +1,316 @@
+/* Byte, the wire-eating chip (Chomper.jsx). Transform and opacity only. */
+.chomper {
+  --_c-stroke: var(--chomper-stroke, var(--blueprint));
+  --_c-fill: var(--chomper-fill, var(--bg));
+  --_c-gold: var(--chomper-gold, var(--blueprint-gold));
+  pointer-events: none;
+}
+
+/* Faces right by default; the owner sets the two variables to turn it.
+   Always the same two functions, so a turn at an elbow interpolates cleanly. */
+.chomper__turn {
+  transform: rotate(var(--chomper-turn, 0deg)) scaleY(var(--chomper-flip, 1));
+  transition: transform 180ms var(--ease);
+}
+
+.chomper__body {
+  fill: var(--_c-fill);
+  stroke: var(--_c-stroke);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chomper__eye {
+  fill: var(--_c-stroke);
+}
+
+.chomper__leg {
+  fill: none;
+  stroke: var(--_c-stroke);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.chomper__gold {
+  fill: none;
+  stroke: var(--_c-gold);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.chomper__bead {
+  fill: var(--_c-gold);
+}
+
+/* The jaws hinge at the back of the body, which is the local origin. At rest
+   the mouth is half open. */
+.chomper__jaw--top {
+  transform: rotate(-8deg);
+}
+
+.chomper__jaw--bottom {
+  transform: rotate(8deg);
+}
+
+.chomper.is-chomping .chomper__jaw--top,
+.is-chomping > .chomper .chomper__jaw--top {
+  animation: chomper-top 150ms ease-in-out infinite alternate;
+}
+
+.chomper.is-chomping .chomper__jaw--bottom,
+.is-chomping > .chomper .chomper__jaw--bottom {
+  animation: chomper-bottom 150ms ease-in-out infinite alternate;
+}
+
+@keyframes chomper-top {
+  from { transform: rotate(-1deg); }
+  to { transform: rotate(-16deg); }
+}
+
+@keyframes chomper-bottom {
+  from { transform: rotate(1deg); }
+  to { transform: rotate(16deg); }
+}
+
+/* The buddy (ChomperBuddy): fixed in the left margin, beneath all content.
+   One 44s loop; every part animates on the same clock so the actions line up:
+     0–4s idle · 4s blink · 8–11s look left, right · 14–20s walk out and back
+     22–25s a bit appears and is eaten · 27s blink · 30s hop · 34–42s asleep · 43s blink */
+.buddy {
+  --buddy-loop: 44s;
+  position: fixed;
+  left: max(8px, calc((100vw - var(--container)) / 4 - 52px));
+  bottom: calc(18px + var(--safe-bottom));
+  z-index: -1;
+  display: none;
+  width: 104px;
+  height: 72px;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.9;
+}
+
+/* Only where the side margin is wide enough to hold it clear of the content */
+@media (min-width: 1440px) {
+  .buddy {
+    display: block;
+  }
+}
+
+.buddy__ground {
+  fill: none;
+  stroke: var(--blueprint);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 8;
+  opacity: 0.6;
+}
+
+.buddy__bit {
+  fill: var(--blueprint-gold);
+  opacity: 0;
+  animation: buddy-bit var(--buddy-loop) linear infinite;
+}
+
+.buddy__z {
+  fill: none;
+  stroke: var(--blueprint);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  animation: buddy-z var(--buddy-loop) linear infinite;
+}
+
+.buddy__walk {
+  animation: buddy-walk var(--buddy-loop) linear infinite;
+}
+
+.buddy__hop {
+  animation: buddy-hop var(--buddy-loop) linear infinite;
+}
+
+.buddy__breathe {
+  transform-origin: 0 22px; /* its feet */
+  animation: buddy-breathe 3.4s ease-in-out infinite alternate;
+}
+
+.buddy .chomper__jaw--top {
+  animation: buddy-jaw-top var(--buddy-loop) linear infinite;
+}
+
+.buddy .chomper__jaw--bottom {
+  animation: buddy-jaw-bottom var(--buddy-loop) linear infinite;
+}
+
+.buddy .chomper__eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: buddy-eye var(--buddy-loop) linear infinite;
+}
+
+.buddy.is-paused *,
+.buddy.is-paused {
+  animation-play-state: paused !important;
+}
+
+@keyframes buddy-breathe {
+  from { transform: scale(1, 1); }
+  to { transform: scale(1.015, 0.965); }
+}
+
+/* 14–20s: three steps out, a pause, three steps back */
+@keyframes buddy-walk {
+  0%, 31.8% { transform: translate3d(0, 0, 0); }
+  33.2% { transform: translate3d(9px, 0, 0); }
+  34.6% { transform: translate3d(18px, 0, 0); }
+  36% { transform: translate3d(27px, 0, 0); }
+  40.5% { transform: translate3d(27px, 0, 0); }
+  42% { transform: translate3d(18px, 0, 0); }
+  43.4% { transform: translate3d(9px, 0, 0); }
+  45%, 100% { transform: translate3d(0, 0, 0); }
+}
+
+/* Little lifts for each step, then the hop at 30s */
+@keyframes buddy-hop {
+  0%, 31.8% { transform: translate3d(0, 0, 0); }
+  32.5% { transform: translate3d(0, -3px, 0); }
+  33.2% { transform: translate3d(0, 0, 0); }
+  33.9% { transform: translate3d(0, -3px, 0); }
+  34.6% { transform: translate3d(0, 0, 0); }
+  35.3% { transform: translate3d(0, -3px, 0); }
+  36%, 40.5% { transform: translate3d(0, 0, 0); }
+  41.2% { transform: translate3d(0, -3px, 0); }
+  42% { transform: translate3d(0, 0, 0); }
+  42.7% { transform: translate3d(0, -3px, 0); }
+  43.4% { transform: translate3d(0, 0, 0); }
+  44.2% { transform: translate3d(0, -3px, 0); }
+  45%, 67.8% { transform: translate3d(0, 0, 0); }
+  68.3% { transform: translate3d(0, 2px, 0); }
+  69.3% { transform: translate3d(0, -14px, 0); }
+  70.4% { transform: translate3d(0, 0, 0); }
+  70.9% { transform: translate3d(0, -2px, 0); }
+  71.4%, 100% { transform: translate3d(0, 0, 0); }
+}
+
+/* 22s: a bit appears ahead; 23.4–24.6s it is eaten */
+@keyframes buddy-bit {
+  0%, 49.5% { opacity: 0; transform: translate3d(8px, 0, 0); }
+  51% { opacity: 1; transform: translate3d(0, 0, 0); }
+  53.5% { opacity: 1; transform: translate3d(0, 0, 0); }
+  55% { opacity: 1; transform: translate3d(-18px, 0, 0); }
+  55.4%, 100% { opacity: 0; transform: translate3d(-18px, 0, 0); }
+}
+
+@keyframes buddy-jaw-top {
+  0%, 52.8% { transform: rotate(-8deg); }
+  53.6% { transform: rotate(-20deg); }
+  55% { transform: rotate(-20deg); }
+  55.5% { transform: rotate(-1deg); }
+  56.1% { transform: rotate(-14deg); }
+  56.7% { transform: rotate(-1deg); }
+  57.3% { transform: rotate(-12deg); }
+  58%, 77% { transform: rotate(-8deg); }
+  79%, 95% { transform: rotate(-3deg); }
+  96.5%, 100% { transform: rotate(-8deg); }
+}
+
+@keyframes buddy-jaw-bottom {
+  0%, 52.8% { transform: rotate(8deg); }
+  53.6% { transform: rotate(20deg); }
+  55% { transform: rotate(20deg); }
+  55.5% { transform: rotate(1deg); }
+  56.1% { transform: rotate(14deg); }
+  56.7% { transform: rotate(1deg); }
+  57.3% { transform: rotate(12deg); }
+  58%, 77% { transform: rotate(8deg); }
+  79%, 95% { transform: rotate(3deg); }
+  96.5%, 100% { transform: rotate(8deg); }
+}
+
+/* Blinks at 4s, 27s and 43s; a look left then right at 8–11s; shut from 34s to 42s */
+@keyframes buddy-eye {
+  0%, 8.9% { transform: translate(0, 0) scale(1, 1); }
+  9.2% { transform: translate(0, 0) scale(1, 0.1); }
+  9.6%, 18% { transform: translate(0, 0) scale(1, 1); }
+  18.6%, 21% { transform: translate(-2.4px, 0) scale(1, 1); }
+  21.8%, 24.4% { transform: translate(1.6px, 0) scale(1, 1); }
+  25.2%, 61% { transform: translate(0, 0) scale(1, 1); }
+  61.3% { transform: translate(0, 0) scale(1, 0.1); }
+  61.7%, 76.5% { transform: translate(0, 0) scale(1, 1); }
+  77.5%, 95% { transform: translate(0, 0) scale(1.15, 0.12); }
+  96%, 97.4% { transform: translate(0, 0) scale(1, 1); }
+  97.7% { transform: translate(0, 0) scale(1, 0.1); }
+  98.1%, 100% { transform: translate(0, 0) scale(1, 1); }
+}
+
+/* Two small z's drift up while it sleeps */
+@keyframes buddy-z {
+  0%, 79% { opacity: 0; transform: translate3d(0, 6px, 0) scale(0.7); }
+  81% { opacity: 0.9; }
+  85% { opacity: 0; transform: translate3d(6px, -10px, 0) scale(1); }
+  85.1% { opacity: 0; transform: translate3d(0, 6px, 0) scale(0.7); }
+  87.5% { opacity: 0.9; }
+  92% { opacity: 0; transform: translate3d(6px, -10px, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(6px, -10px, 0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buddy *,
+  .buddy .chomper__eye {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .buddy {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .buddy {
+    display: none;
+  }
+}
+
+/* The large still figure: dotted outline only */
+.chomper-figure {
+  pointer-events: none;
+  overflow: visible;
+}
+
+.chomper-figure__line {
+  fill: none;
+  stroke: var(--chomper-stroke, var(--blueprint));
+  stroke-width: 0.42;
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 1.12;
+}
+
+.chomper-figure__eye {
+  stroke-dasharray: 0.01 0.89;
+}
+
+/* The bits leaving its mouth: dotted rings */
+.chomper-figure__ring {
+  stroke-dasharray: 0.01 0.98;
+}
+
+.chomper-figure__bit {
+  fill: var(--chomper-stroke, var(--blueprint));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chomper__turn {
+    transition: none;
+  }
+
+  .chomper .chomper__jaw--top,
+  .chomper .chomper__jaw--bottom {
+    animation: none !important;
+  }
+}

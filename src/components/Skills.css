@@ -1,85 +1,435 @@
-.skills__note {
+/* Skills: a filterable index inside a framed sheet. Core stack is drawn as
+   filled royal pills, everything else as quiet mono pills, one white card per
+   group. Only opacity and transform animate. */
+
+/* Sits in the shared .frame; the pad is also used by the filter row's bleed */
+.skills__frame {
+  --skills-pad: clamp(14px, 3.2vw, 44px);
+  --frame-pad: var(--skills-pad);
+  isolation: isolate;
+  padding-top: clamp(32px, 5vw, 64px);
+}
+
+.skills__head {
+  margin-bottom: clamp(24px, 4vw, 44px);
+}
+
+.skills__tools {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+/* Search field */
+.skills__search {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: var(--fs-small);
+  width: 100%;
+  max-width: 28rem;
+  margin-inline: auto;
 }
 
-.skills__core-key {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--accent);
-  flex-shrink: 0;
+.skills__search-icon {
+  position: absolute;
+  left: 16px;
+  width: 18px;
+  height: 18px;
+  color: var(--text-3);
+  pointer-events: none;
 }
 
-.skills {
-  border-top: 1px solid var(--border);
+.skills__input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 48px 0 44px;
+  border: 1px solid var(--border-ui, var(--border-strong));
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-size: 1rem; /* 16px: no zoom on focus in iOS */
+  line-height: 1.3;
+  appearance: none;
 }
 
-.skills__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
-  padding-block: 18px;
-  border-bottom: 1px solid var(--border);
+.skills__input::placeholder {
+  color: var(--text-3);
+  opacity: 1;
 }
 
-.skills__label {
+.skills__input::-webkit-search-cancel-button,
+.skills__input::-webkit-search-decoration {
+  appearance: none;
+  display: none;
+}
+
+.skills__input:focus-visible {
+  outline: 2px solid var(--focus, var(--accent-text));
+  outline-offset: 2px;
+  border-radius: var(--radius-pill);
+}
+
+.skills__clear {
+  position: absolute;
+  right: 3px;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  color: var(--text-2);
+}
+
+.skills__clear svg {
+  width: 16px;
+  height: 16px;
+}
+
+.skills__clear:focus-visible {
+  border-radius: var(--radius-pill);
+  outline-offset: -4px;
+}
+
+/* Filter pills: one row that scrolls sideways on small screens and bleeds to
+   the frame edge so a cut-off pill hints at more. */
+.skills__filters {
+  display: flex;
+  gap: var(--space-2);
+  margin-inline: calc(-1 * var(--skills-pad));
+  padding: 6px var(--skills-pad);
+  /* Positioned so the .sr-only spans inside the chips scroll and clip with the row
+     instead of widening the document */
+  position: relative;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--skills-pad);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.skills__filters::-webkit-scrollbar {
+  display: none;
+}
+
+.skills__filter {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.skills__filter:active {
+  transform: scale(0.96);
+}
+
+.skills__filter-count {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
   color: var(--text-3);
-  padding-top: 3px;
 }
 
-.skills__items {
-  margin: 0;
+.skills__filter[aria-pressed='true'] .skills__filter-count {
+  color: inherit;
+}
+
+.skills__filter.is-empty:not([aria-pressed='true']) {
+  border-style: dashed;
+  color: var(--text-3);
+}
+
+/* Result line: live count, reset, legend */
+.skills__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-5);
+  min-height: 44px;
+  margin-bottom: var(--space-4);
+}
+
+.skills__result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-3);
   min-width: 0;
 }
 
-.skills__items ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.skills__items li {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 32px;
-  padding: 4px 10px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: var(--fs-small);
-  line-height: 1.45;
+.skills__status {
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  line-height: 1.5;
   color: var(--text-2);
   overflow-wrap: anywhere;
 }
 
-.skills__items li.is-core {
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-  background: var(--accent-soft);
-  color: var(--text);
-  font-weight: 500;
+.skills__reset {
+  min-height: 44px;
+  padding-inline: var(--space-2);
+  font-size: var(--fs-small);
+  font-weight: 550;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
-.skills__items li.is-core::before {
+.skills__legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--text-3);
+}
+
+/* Royal fill shared by the core pills and the legend key. Built from tokens so
+   the text on it keeps its contrast in both themes: --accent-ink on --accent,
+   deepened toward --text at one end. */
+.skills__key,
+.skills__chip {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--text) 42%, transparent), transparent 62%),
+    var(--accent);
+  color: var(--accent-ink);
+}
+
+.skills__key {
+  position: relative;
+  width: 30px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+}
+
+.skills__key::before,
+.skills__chip::before {
   content: '';
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--gold-soft, var(--accent-ink));
+}
+
+.skills__key::before {
+  position: absolute;
+  top: 6px;
+  left: 6px;
   width: 6px;
   height: 6px;
-  border-radius: 1.5px;
-  background: var(--accent);
+}
+
+/* Groups: white cards with a soft shadow, flowing in columns */
+.skills__groups {
+  columns: 1;
+  column-gap: var(--grid-gap);
+}
+
+.skills__group {
+  break-inside: avoid;
+  padding-bottom: var(--grid-gap);
+  transition:
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.skills__group[hidden] {
+  display: none;
+}
+
+/* A group on its way out: fades and sinks, then is removed from layout */
+.skills__group.is-leaving {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(0.98);
+}
+
+/* After the first interaction, groups that come back rise in one after another */
+.skills__groups[data-live='true'] .skills__group {
+  animation: skills-in var(--dur-slow) var(--ease-out) both;
+  animation-delay: calc(var(--n, 0) * 45ms);
+}
+
+@keyframes skills-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.skills__card {
+  display: grid;
+  gap: var(--space-4);
+  padding: clamp(18px, 2.4vw, 26px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.skills__group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.skills__group-name {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.skills__group-count {
   flex-shrink: 0;
+  min-width: 34px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.skills__lists {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.skills__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Core: larger, filled, led by a small gold dot */
+.skills__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 6px 16px 6px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.skills__chip::before {
+  width: 7px;
+  height: 7px;
+}
+
+/* The rest: quiet mono pills */
+.skills__tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 30px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* The part of a name that matches the search */
+.skills__hit {
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.skills__tag .skills__hit {
+  color: var(--text);
+  text-decoration-color: var(--accent);
+}
+
+.skills__empty {
+  padding: var(--space-6) var(--space-4);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--text-2);
+  text-align: center;
 }
 
 @media (min-width: 720px) {
-  .skills__row {
-    grid-template-columns: 200px minmax(0, 1fr);
-    gap: 24px;
-    align-items: baseline;
+  .skills__filters {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .skills__groups {
+    columns: 2;
+  }
+}
+
+@media (min-width: 1180px) {
+  .skills__groups {
+    columns: 3;
+  }
+
+  .skills__groups[data-count='2'] {
+    columns: 2;
+  }
+}
+
+/* One group left: let its card take the full width */
+@media (min-width: 720px) {
+  .skills__groups[data-count='1'] {
+    columns: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .skills__clear:hover {
+    background: var(--bg-2);
+    color: var(--text);
+  }
+
+  .skills__reset:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills__group.is-leaving,
+  .skills__filter:active {
+    transform: none;
+  }
+
+  .skills__groups[data-live='true'] .skills__group {
+    animation: none;
   }
 }

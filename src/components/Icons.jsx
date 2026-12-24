@@ -45,7 +45,7 @@ export function MailIcon(props) {
 
 export function ArrowRightIcon(props) {
   return (
-    <svg {...stroke} {...props}>
+    <svg {...stroke} className="icon-arrow-e" {...props}>
       <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>
   );
@@ -81,6 +81,123 @@ export function PinIcon(props) {
     <svg {...stroke} {...props}>
       <path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z" />
       <circle cx="12" cy="9.5" r="2.5" />
+    </svg>
+  );
+}
+
+export function ArrowDownIcon(props) {
+  return (
+    <svg {...stroke} {...props}>
+      <path d="M12 5v14M6 13l6 6 6-6" />
+    </svg>
+  );
+}
+
+export function ArrowUpIcon(props) {
+  return (
+    <svg {...stroke} {...props}>
+      <path d="M12 19V5M6 11l6-6 6 6" />
+    </svg>
+  );
+}
+
+export function SearchIcon(props) {
+  return (
+    <svg {...stroke} {...props}>
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="m16 16 4.5 4.5" />
+    </svg>
+  );
+}
+
+export function CloseIcon(props) {
+  return (
+    <svg {...stroke} {...props}>
+      <path d="M6 6l12 12M18 6 6 18" />
+    </svg>
+  );
+}
+
+export function MenuIcon(props) {
+  return (
+    <svg {...stroke} {...props}>
+      <path d="M4 8h16M4 16h16" />
+    </svg>
+  );
+}
+
+export function SunIcon(props) {
+  return (
+    <svg {...stroke} {...props}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" />
+    </svg>
+  );
+}
+
+export function MoonIcon(props) {
+  return (
+    <svg {...stroke} {...props}>
+      <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z" />
+    </svg>
+  );
+}
+
+export function DownloadIcon(props) {
+  return (
+    <svg {...stroke} {...props}>
+      <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
+    </svg>
+  );
+}
+
+export function LinkIcon(props) {
+  return (
+    <svg {...stroke} {...props}>
+      <path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3A4.5 4.5 0 0 0 13 4.6l-1.2 1.2" />
+      <path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3A4.5 4.5 0 0 0 11 19.4l1.2-1.2" />
+    </svg>
+  );
+}
+
+export function CalendarIcon(props) {
+  return (
+    <svg {...stroke} {...props}>
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
+      <path d="M3.5 10h17M8 3v4M16 3v4" />
+    </svg>
+  );
+}
+
+export function BriefcaseIcon(props) {
+  return (
+    <svg {...stroke} {...props}>
+      <rect x="3" y="7.5" width="18" height="12.5" rx="2" />
+      <path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 13h18" />
+    </svg>
+  );
+}
+
+export function CodeIcon(props) {
+  return (
+    <svg {...stroke} {...props}>
+      <path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5" />
+    </svg>
+  );
+}
+
+export function StarIcon(props) {
+  return (
+    <svg {...stroke} {...props}>
+      <path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8Z" />
+    </svg>
+  );
+}
+
+export function ReturnIcon(props) {
+  return (
+    <svg {...stroke} {...props}>
+      <path d="M19 5v6a3 3 0 0 1-3 3H5M9 10l-4 4 4 4" />
     </svg>
   );
 }

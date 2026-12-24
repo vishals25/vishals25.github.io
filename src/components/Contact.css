@@ -1,42 +1,166 @@
+/* ==========================================================================
+   Contact: the closing panel. A large rounded card in a calm ink navy, like a
+   dark business card. A short wire of bit dots runs in beside the buttons,
+   where Byte (Chomper.jsx) eats along it once and rests,
+   and (when a form endpoint is configured) the form on a white card that
+   overlaps its edge. Footer styles are at the end.
+   ========================================================================== */
 .contact {
-  background: var(--bg-2);
+  /* Everything that sits ON the panel is set here. The panel is dark in both
+     themes, so its text does not follow the theme's text tokens.
+     Light theme: a near-solid navy built from the ink colour (about #0C1740
+     easing to #101F57). White on its lightest corner is over 14:1, the
+     secondary tint over 12:1. */
+  --contact-bg: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--text) 94%, var(--accent)),
+    color-mix(in srgb, var(--text) 78%, var(--accent))
+  );
+  --contact-edge: transparent;
+  --contact-shadow: 0 28px 56px -36px color-mix(in srgb, var(--text) 45%, transparent);
+  --contact-on: #FFFFFF;
+  --contact-on-2: #DCE3F5;
+  --contact-on-line: rgb(255 255 255 / 0.18);
+  --contact-on-fill: rgb(255 255 255 / 0.06);
+  --contact-warm: #EFE3C4;           /* the one accent word and the kicker number */
+  --contact-byte-fill: color-mix(in srgb, var(--text) 84%, var(--accent)); /* the panel colour where the character sits */
+  --contact-ink: #0A1433;            /* text on the white pill */
+  --contact-radius: clamp(24px, 3.2vw, 36px);
+  --contact-overlap: 56px;
+  overflow: hidden;
+  overflow: clip;
 }
 
-.contact__grid {
+/* Dark theme: only slightly lifted from the page, held by a hairline */
+[data-theme='dark'] .contact {
+  --contact-bg: linear-gradient(135deg, var(--bg-2), var(--surface));
+  --contact-edge: var(--border-strong);
+  --contact-byte-fill: color-mix(in srgb, var(--bg-2) 40%, var(--surface));
+  --contact-shadow: none;
+}
+
+.contact__stage {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 40px;
-  align-items: end;
+}
+
+/* The navy card. Decorative: content is laid over it by the grid. */
+.contact__panel {
+  position: relative;
+  z-index: -1;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin-bottom: calc(var(--contact-overlap) * -1 - 24px);
+  border-radius: var(--contact-radius);
+  border: 1px solid var(--contact-edge);
+  background: var(--contact-bg);
+  box-shadow: var(--contact-shadow);
+  overflow: hidden;
+}
+
+/* A soft highlight along the top edge, kept well under the text contrast floor */
+.contact__panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 70% at 12% -10%, rgb(255 255 255 / 0.05), transparent 60%);
+}
+
+/* Byte, large and still, in the lower left of the card: a dotted outline facing
+   two o'clock. Faint enough that the white heading over it stays effortless. */
+.contact__figure {
+  --chomper-stroke: rgb(255 255 255 / 0.14);
+  position: absolute;
+  left: -5%;
+  bottom: -7%;
+  width: auto;
+  height: 36%;
+  max-width: none;
+}
+
+@media (min-width: 960px) {
+  .contact__figure {
+    --chomper-stroke: rgb(255 255 255 / 0.2);
+    left: -3.5%;
+    bottom: -20%;
+    height: 100%;
+  }
 }
 
 .contact__intro {
+  grid-column: 1;
+  grid-row: 1;
   display: grid;
-  gap: 16px;
+  align-content: start;
+  gap: var(--space-4);
   min-width: 0;
+  padding: clamp(28px, 6vw, 64px) clamp(20px, 5vw, 64px) clamp(28px, 5vw, 56px);
+  color: var(--contact-on);
+}
+
+.contact__lede,
+.contact__reach {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.contact__intro .label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--contact-on-2);
 }
 
 .contact__intro .label::before {
   content: attr(data-index);
-  margin-right: 10px;
-  color: var(--accent);
+  color: var(--contact-warm);
+  font-variant-numeric: tabular-nums;
+}
+
+.contact__intro .label::after {
+  content: '';
+  flex: 0 1 72px;
+  height: 1px;
+  background: var(--contact-on-line);
 }
 
 .contact__intro h2 {
-  max-width: 20ch;
-  font-size: clamp(1.875rem, 1.4rem + 2.2vw, 3rem);
-  line-height: 1.1;
+  max-width: 13ch;
+  font-size: clamp(2.375rem, 1.5rem + 4.4vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--contact-on);
+  /* opt out of any shared gradient-text heading treatment on the dark panel */
+  background: none;
+  -webkit-text-fill-color: currentColor;
 }
 
-.contact__intro h2 span {
-  color: var(--accent);
+.contact__intro h2 em {
+  font-family: var(--font-serif, var(--font-display));
+  font-style: italic;
+  font-weight: 400;
+  color: var(--contact-warm);
+  -webkit-text-fill-color: currentColor;
 }
 
+.contact__lead {
+  max-width: 40ch;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--contact-on-2);
+}
+
+/* Email + copy */
 .contact__email {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 16px;
-  margin-top: 12px;
+  margin-top: var(--space-3);
   min-width: 0;
 }
 
@@ -46,46 +170,244 @@
   gap: 10px;
   min-height: 44px;
   max-width: 100%;
-  font-size: clamp(1rem, 0.85rem + 0.9vw, 1.375rem);
+  min-width: 0;
+  font-size: clamp(0.9375rem, 4.3vw, 1.4375rem); /* the whole address on one line from 360px */
   font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--text);
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--contact-on);
+}
+
+.contact__email-link span {
+  min-width: 0;
   overflow-wrap: anywhere;
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 6px;
-  text-decoration-color: var(--accent);
-  transition: color var(--dur) var(--ease);
+  text-decoration-color: var(--contact-warm);
 }
 
-.contact__email-link svg {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  color: var(--accent);
+/* The two buttons, then the decorative wire in whatever room is left */
+.contact__actions {
+  --contact-pad: clamp(20px, 5vw, 64px); /* the panel's inline padding: the wire runs out to its edge */
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
 }
 
-@media (hover: hover) {
-  .contact__email-link:hover {
-    color: var(--accent);
+.contact__wire {
+  --byte: 36px;
+  position: relative;
+  flex: 1 1 0;
+  align-self: stretch;
+  min-width: 0;
+  max-width: 300px;
+  min-height: 44px;
+  margin-right: calc(var(--contact-pad) * -1);
+  overflow: hidden;
+  pointer-events: none;
+  --chomper-stroke: rgb(255 255 255 / 0.78);
+  --chomper-fill: var(--contact-byte-fill);
+  --chomper-gold: var(--contact-warm);
+  --chomper-turn: 180deg; /* it arrives from the right, so it faces left */
+  --chomper-flip: -1;
+}
+
+.contact__wire-line,
+.contact__bits,
+.contact__byte {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--byte) / 2);
+  right: 0;
+}
+
+.contact__wire-line {
+  top: calc(50% + 0.5px);
+  bottom: auto;
+  left: var(--byte);
+  height: 1px;
+  background: rgb(255 255 255 / 0.16);
+}
+
+/* The dots are a clipped row: the clip slides one way and the row the other, so
+   the dots stay put while the visible part shrinks ahead of the character. At
+   rest (the default, and without script or motion) they have all been eaten. */
+.contact__bits {
+  overflow: hidden;
+  transform: translate3d(-100%, 0, 0);
+}
+
+.contact__bits-row {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.62) 1.7px, transparent 2.2px) 7px 50% / 14px 14px repeat-x;
+  transform: translate3d(100%, 0, 0);
+}
+
+.contact__byte {
+  left: 0;
+  right: calc(var(--byte) / 2);
+}
+
+.contact__byte-svg {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--byte);
+  height: 40px;
+  margin-top: -20px;
+  max-width: none;
+  overflow: visible;
+}
+
+/* The run, once, when the panel comes into view. Only with script and motion
+   (.js-reveal), so the character is never left stranded at the start. */
+.js-reveal .contact__stage:not(.is-in-view) .contact__bits,
+.js-reveal .contact__stage:not(.is-in-view) .contact__bits-row {
+  transform: none;
+}
+
+.js-reveal .contact__stage:not(.is-in-view) .contact__byte {
+  transform: translate3d(100%, 0, 0);
+}
+
+.js-reveal .contact__stage.is-in-view .contact__bits {
+  animation: contact-bits 1800ms linear 500ms both;
+}
+
+.js-reveal .contact__stage.is-in-view .contact__bits-row {
+  animation: contact-bits-row 1800ms linear 500ms both;
+}
+
+.js-reveal .contact__stage.is-in-view .contact__byte {
+  animation: contact-byte 1800ms linear 500ms both;
+}
+
+.js-reveal .contact__stage.is-in-view .chomper__jaw--top {
+  animation: chomper-top 150ms ease-in-out 500ms 12 alternate;
+}
+
+.js-reveal .contact__stage.is-in-view .chomper__jaw--bottom {
+  animation: chomper-bottom 150ms ease-in-out 500ms 12 alternate;
+}
+
+@keyframes contact-bits {
+  from { transform: none; }
+  to { transform: translate3d(-100%, 0, 0); }
+}
+
+@keyframes contact-bits-row {
+  from { transform: none; }
+  to { transform: translate3d(100%, 0, 0); }
+}
+
+@keyframes contact-byte {
+  from { transform: translate3d(100%, 0, 0); }
+  to { transform: none; }
+}
+
+@keyframes contact-hop {
+  0%, 100% { transform: none; }
+  40% { transform: translate3d(0, -6px, 0); }
+}
+
+/* A small hop and one bite when the Email me button takes focus */
+.contact__mail:focus-visible ~ .contact__wire .contact__byte-svg {
+  animation: contact-hop 420ms var(--ease-out);
+}
+
+.contact__stage .contact__mail:focus-visible ~ .contact__wire .chomper__jaw--top {
+  animation: chomper-top 140ms ease-in-out 2 alternate;
+}
+
+.contact__stage .contact__mail:focus-visible ~ .contact__wire .chomper__jaw--bottom {
+  animation: chomper-bottom 140ms ease-in-out 2 alternate;
+}
+
+/* No clean room beside the buttons on the narrowest phones */
+@media (max-width: 374px) {
+  .contact__wire {
+    display: none;
   }
 }
 
+.contact__mail,
 .contact__copy {
-  min-height: 40px;
-  padding: 0 14px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--contact-on);
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-fast) var(--ease),
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+/* Email me: the filled, primary action */
+.contact__mail {
+  background: var(--contact-on);
+  color: var(--contact-ink);
+}
+
+/* Copy: the outlined, secondary action */
+.contact__copy {
+  min-width: 112px; /* holds its width when the label becomes "Copied" */
+  border-color: var(--contact-on-line);
+  background: transparent;
+  color: var(--contact-on);
+}
+
+.contact__mail svg,
+.contact__copy svg {
+  width: 16px;
+  height: 16px;
+}
+
+.contact__mail:active,
+.contact__copy:active {
+  transform: scale(0.96);
+}
+
+.contact__copy.is-copied svg {
+  animation: contact-pop 420ms var(--ease-out);
+}
+
+@keyframes contact-pop {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.contact__copy-failed {
+  flex-basis: 100%;
   font-size: var(--fs-small);
+  color: var(--contact-warm);
 }
 
-.contact__copy.is-copied {
-  border-color: var(--success);
-  color: var(--success);
+/* Focus rings on the panel need to be light, whatever the theme */
+.contact__intro :focus-visible {
+  outline-color: var(--contact-on);
+  border-radius: var(--radius-pill);
 }
 
-/* Channels */
+/* Direct links */
 .contact__channels {
   display: grid;
-  gap: 8px;
+  margin-top: var(--space-3);
+  border-top: 1px solid var(--contact-on-line);
 }
 
 .contact__channel {
@@ -93,32 +415,25 @@
   align-items: center;
   gap: 14px;
   min-height: 64px;
-  padding: 12px 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  transition: border-color var(--dur) var(--ease), transform 150ms var(--ease);
-}
-
-@media (hover: hover) {
-  .contact__channel:hover {
-    border-color: var(--accent);
-  }
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--contact-on-line);
+  color: var(--contact-on);
 }
 
 .contact__channel:active {
-  transform: translateY(1px);
+  opacity: 0.75;
 }
 
 .contact__channel-icon {
   display: inline-grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-2);
-  color: var(--text);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--contact-on-line);
+  background: var(--contact-on-fill);
   flex-shrink: 0;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 
 .contact__channel-icon svg {
@@ -127,38 +442,101 @@
 }
 
 .contact__channel-text {
-  display: grid;
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
   min-width: 0;
 }
 
 .contact__channel-text strong {
   font-weight: 600;
+  color: inherit;
 }
 
 .contact__channel-text span {
-  font-size: var(--fs-small);
-  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-mono);
+  color: var(--contact-on-2);
+  overflow-wrap: anywhere;
 }
 
-/* Form (only when an endpoint is configured) */
+.contact__channel > svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--contact-on-2);
+  transition: transform var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact__email-link:hover span {
+    text-decoration-thickness: 2.5px;
+  }
+
+  .contact__mail:hover {
+    border-color: var(--contact-on-2);
+    background: var(--contact-on-2);
+  }
+
+  .contact__mail:hover ~ .contact__wire .contact__byte-svg {
+    animation: contact-hop 420ms var(--ease-out);
+  }
+
+  .contact__stage .contact__mail:hover ~ .contact__wire .chomper__jaw--top {
+    animation: chomper-top 140ms ease-in-out 2 alternate;
+  }
+
+  .contact__stage .contact__mail:hover ~ .contact__wire .chomper__jaw--bottom {
+    animation: chomper-bottom 140ms ease-in-out 2 alternate;
+  }
+
+  .contact__copy:hover {
+    border-color: rgb(255 255 255 / 0.5);
+  }
+
+  .contact__channel:hover .contact__channel-icon {
+    background: var(--contact-on);
+    color: var(--contact-ink);
+  }
+
+  .contact__channel:hover > svg {
+    transform: translate(3px, -3px);
+    color: var(--contact-on);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Form card
+   -------------------------------------------------------------------------- */
 .contact__form {
-  grid-column: 1 / -1;
+  grid-column: 1;
+  grid-row: 2;
   display: grid;
-  gap: 16px;
-  padding-top: 32px;
-  border-top: 1px solid var(--border);
+  gap: var(--space-5);
+  min-width: 0;
+  margin-inline: clamp(10px, 3vw, 28px);
+  padding: clamp(20px, 3.4vw, 36px);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--contact-radius) - 6px);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.contact__form h3 {
+  max-width: 20ch;
 }
 
 .form {
   display: grid;
-  gap: 16px;
-  max-width: 720px;
+  gap: var(--space-4);
 }
 
 .form__row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-4);
 }
 
 .form__field {
@@ -167,44 +545,143 @@
   min-width: 0;
 }
 
-.form__field label {
-  font-size: var(--fs-small);
-  font-weight: 500;
+/* The control is the visible box; the label floats inside its top edge and
+   the input sits below it, so long text never runs under the label. */
+.form__control {
+  position: relative;
+  display: grid;
+  border: 1px solid var(--border-ui, var(--border-strong));
+  border-radius: var(--radius);
+  background: var(--bg);
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    background-color var(--dur) var(--ease);
 }
 
-.form__field input,
-.form__field textarea {
+.form__control input,
+.form__control textarea {
   width: 100%;
-  min-height: 46px;
-  padding: 10px 12px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
+  min-height: 34px;
+  margin-top: 24px;
+  padding: 0 16px 8px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
   color: var(--text);
-  font-size: 1rem; /* ≥16px avoids iOS zoom-on-focus */
+  font-size: 1.0625rem; /* 17px: at or above 16px, so phones do not zoom on focus */
   line-height: 1.5;
-  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
-}
-
-.form__field textarea {
-  resize: vertical;
-  min-height: 130px;
-}
-
-.form__field input:focus-visible,
-.form__field textarea:focus-visible {
   outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
-.form__field [aria-invalid='true'] {
+.form__control textarea {
+  display: block;
+  min-height: 150px;
+  resize: vertical;
+}
+
+.form__control label {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  height: 58px;
+  color: var(--text-3);
+  font-size: 1.0625rem;
+  line-height: 1;
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.form__control:focus-within label,
+.form__field.is-filled .form__control label {
+  height: 22px;
+  transform: translate3d(0, 8px, 0) scale(0.72);
+}
+
+/* Browser autofill fills the box before React hears about it */
+.form__control:has(:autofill) label {
+  height: 22px;
+  transform: translate3d(0, 8px, 0) scale(0.72);
+}
+
+.form__control:focus-within {
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.form__control:focus-within label {
+  color: var(--accent-text);
+}
+
+.form__field.is-invalid .form__control {
   border-color: var(--error);
+}
+
+.form__field.is-invalid .form__control:focus-within {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--error) 24%, transparent);
+}
+
+.form__field.is-invalid .form__control label {
+  color: var(--error);
 }
 
 .form__error {
   font-size: var(--fs-small);
+  line-height: 1.45;
   color: var(--error);
+}
+
+.form__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.form__count {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+}
+
+.form__count-now {
+  color: var(--text);
+}
+
+.form__count.is-near,
+.form__count.is-near .form__count-now {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.form__count.is-full,
+.form__count.is-full .form__count-now {
+  color: var(--error);
+}
+
+/* Hairline that fills as the message grows */
+.form__meter {
+  display: block;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  overflow: hidden;
+}
+
+.form__meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform var(--dur) var(--ease);
 }
 
 .form__hp {
@@ -219,12 +696,21 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 16px;
+  gap: 10px 16px;
+  margin-top: var(--space-2);
+}
+
+.form__submit {
+  width: 100%;
 }
 
 .form__status {
   font-size: var(--fs-small);
   color: var(--text-3);
+}
+
+.form__status:empty {
+  display: none;
 }
 
 .form__spinner {
@@ -241,94 +727,342 @@
 }
 
 .form__alert {
-  padding: 12px 14px;
-  border: 1px solid color-mix(in srgb, var(--error) 40%, var(--border));
-  border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--error) 6%, var(--surface));
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, var(--error) 45%, var(--border));
+  border-radius: var(--radius);
+  background: var(--error-soft);
   color: var(--text);
   font-size: var(--fs-small);
 }
 
-.form__success {
-  display: flex;
-  gap: 14px;
-  max-width: 720px;
-  padding: 18px;
-  border: 1px solid color-mix(in srgb, var(--success) 40%, var(--border));
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--success) 6%, var(--surface));
+/* Sent state: a royal badge rises with a tick in it */
+.form__done {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  padding-block: var(--space-2);
 }
 
-.form__success-icon {
+.form__done-seal {
+  position: relative;
   display: inline-grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 76px;
+  height: 76px;
+  margin: 8px;
   border-radius: 50%;
-  background: var(--success);
-  color: var(--surface);
-  flex-shrink: 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  animation: form-done-rise 720ms var(--ease-out) both;
 }
 
-.form__success-icon svg {
-  width: 18px;
-  height: 18px;
+/* Dotted gold ring around the tick badge */
+.form__done-seal::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px dotted var(--gold, var(--accent));
+  animation: form-done-turn 1400ms var(--ease-out) both;
 }
 
-.form__success-title {
+.form__done-seal svg {
+  width: 36px;
+  height: 36px;
+  stroke-width: 2.25;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: form-done-tick 420ms var(--ease-out) 380ms forwards;
+}
+
+@keyframes form-done-rise {
+  from { opacity: 0; transform: translate3d(0, 26px, 0) scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes form-done-turn {
+  from { opacity: 0; transform: rotate(-120deg) scale(0.8); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes form-done-tick {
+  to { stroke-dashoffset: 0; }
+}
+
+.form__done-body {
+  display: grid;
+  gap: 8px;
+  animation: form-done-fade 520ms var(--ease-out) 200ms both;
+}
+
+@keyframes form-done-fade {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+.form__done-title {
+  font-size: var(--fs-h3);
   font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
 }
 
-.form__success p:not(.form__success-title) {
+.form__done-title:focus {
+  outline: none;
+}
+
+.form__done-body p:not(.form__done-title) {
+  max-width: 46ch;
   color: var(--text-2);
-  font-size: var(--fs-small);
 }
 
-.form__again {
-  margin-top: 8px;
-  min-height: 44px;
-  font-size: var(--fs-small);
+/* No form endpoint configured: the panel stands alone */
+.contact__stage--solo .contact__panel {
+  margin-bottom: 0;
 }
 
-@media (min-width: 900px) {
-  .contact__grid {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
-    gap: 64px;
+.contact__stage--solo .contact__email-link {
+  flex-basis: 100%;
+}
+
+@media (min-width: 560px) {
+  .form__submit {
+    width: auto;
   }
 }
 
-/* Footer */
+@media (min-width: 960px) {
+  .contact__stage {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    margin-bottom: var(--contact-overlap);
+  }
+
+  .contact__panel {
+    margin-bottom: 0;
+  }
+
+  /* The form card hangs off the bottom edge of the panel */
+  .contact__form {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    margin: var(--contact-overlap) clamp(24px, 3.4vw, 48px) calc(var(--contact-overlap) * -1) 0;
+  }
+
+  /* Alone, the panel keeps two columns: the invitation on the left, the ways
+     to reach me on the right, resting on the same baseline */
+  .contact__stage--solo {
+    margin-bottom: 0;
+  }
+
+  .contact__stage--solo .contact__intro {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    column-gap: clamp(40px, 6vw, 96px);
+    align-items: end;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form__done-seal svg {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Footer: quiet and light, with the VS brand mark
+   -------------------------------------------------------------------------- */
 .site-footer {
-  background: var(--bg-2);
+  background: var(--bg);
 }
 
 .site-footer__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 24px;
-  padding-block: 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  padding-top: clamp(28px, 4vw, 48px);
+  padding-bottom: calc(var(--space-5) + var(--safe-bottom));
+  border-top: 1px solid var(--border);
+}
+
+/* Corner registration marks on the top hairline */
+.site-footer__inner::before,
+.site-footer__inner::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  width: 10px;
+  height: 10px;
+  border-top: 1px solid var(--gold, var(--border-strong));
+  pointer-events: none;
+}
+
+.site-footer__inner::before {
+  left: 0;
+  border-left: 1px solid var(--gold, var(--border-strong));
+}
+
+.site-footer__inner::after {
+  right: 0;
+  border-right: 1px solid var(--gold, var(--border-strong));
+}
+
+.site-footer__brand {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding-left: 12px;
+}
+
+.site-footer__brand p {
   font-size: var(--fs-small);
   color: var(--text-3);
 }
 
+.site-footer__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 12px;
+  min-height: 48px;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--text);
+}
+
+/* The same VS mark the navbar carries */
+.site-footer__badge {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--grad-royal);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-shadow: 0 1px 1px rgb(10 20 51 / 0.4);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.4) inset;
+  transition: transform 500ms var(--ease-out);
+}
+
+.site-footer__nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  padding-inline: 12px;
+}
+
 .site-footer__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 20px;
+  columns: 2;
+  column-gap: var(--space-4);
+}
+
+@media (min-width: 560px) {
+  .site-footer__nav {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+
+  .site-footer__links:not(.site-footer__links--cols) {
+    columns: 1;
+  }
+}
+
+.site-footer__nav .label {
+  margin-bottom: var(--space-1);
+}
+
+.site-footer__links li {
+  break-inside: avoid;
 }
 
 .site-footer__links a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   min-height: 44px;
+  color: var(--text-2);
+  font-size: 0.9375rem;
   transition: color var(--dur) var(--ease);
 }
 
-@media (hover: hover) {
+.site-footer__base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.site-footer__colophon {
+  flex: 1 1 260px;
+  max-width: 58ch;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: 1.7;
+  color: var(--text-3);
+}
+
+.site-footer__top {
+  min-height: 44px;
+}
+
+.site-footer__top svg {
+  transition: transform var(--dur) var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
   .site-footer__links a:hover {
-    color: var(--accent);
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .site-footer__mark:hover .site-footer__badge {
+    transform: rotate(-8deg) scale(1.06);
+  }
+
+  .site-footer__top:hover svg {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@media (min-width: 800px) {
+  .site-footer__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    column-gap: var(--space-8);
+  }
+
+  .site-footer__base {
+    grid-column: 1 / -1;
+  }
+}
+
+@media print {
+  .contact__panel,
+  .contact__form,
+  .contact__copy,
+  .site-footer__nav,
+  .site-footer__top {
+    display: none !important;
+  }
+
+  .contact__intro,
+  .contact__intro h2,
+  .contact__intro h2 em,
+  .contact__lead,
+  .contact__email-link,
+  .contact__channel,
+  .contact__channel-text span {
+    color: var(--text);
   }
 }

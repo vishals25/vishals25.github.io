@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Vishal S – Software Engineer | Ruby on Rails, Python & AWS</title>
-  <meta name="description" content="Vishal S, Software Development Engineer at Rootquotient. Reliable backend systems with Ruby on Rails, Python (Django, FastAPI), PostgreSQL and AWS.">
+  <title>Vishal S — Software Engineer | Ruby on Rails, Python & AWS</title>
+  <meta name="description" content="Vishal S, Software Development Engineer at Rootquotient Technologies. Backend systems, APIs and AI tools with Ruby on Rails, Python, PostgreSQL and AWS.">
   <meta name="author" content="Vishal S">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="%VITE_SITE_URL%">
 
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0C0D0D" media="(prefers-color-scheme: dark)">
+  <!-- One theme-color; the theme script below and src/hooks/useTheme.js keep it in step with data-theme -->
+  <meta name="theme-color" content="#F4F7FF">
   <meta name="application-name" content="Vishal S">
   <meta name="apple-mobile-web-app-title" content="Vishal S">
   <meta name="format-detection" content="telephone=no">
@@ -47,61 +47,60 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
-  <!-- Progressive enhancement gates. Scroll-reveal and the loading screen are opt-in:
-       only when JS runs, the APIs exist and the visitor hasn't asked for reduced motion. -->
+  <!-- Theme, before first paint: ?theme=dark|light (not stored, for previews and screenshots),
+       else the stored choice, else LIGHT (first visits are always light, whatever the system
+       prefers). src/hooks/useTheme.js takes over after load. -->
   <script>
     (function () {
       var root = document.documentElement;
+      var theme;
+      try {
+        var q = new URLSearchParams(location.search).get('theme');
+        theme = q === 'dark' || q === 'light' ? q : localStorage.getItem('theme');
+      } catch (e) { /* storage blocked: fall through to light */ }
+      if (theme !== 'dark') theme = 'light';
+      root.setAttribute('data-theme', theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#060A1C' : '#F4F7FF');
+
+      // Progressive enhancement gates. Scroll-reveal and the loading screen are opt-in:
+      // only when JS runs, the APIs exist and the visitor hasn't asked for reduced motion.
       var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if ('IntersectionObserver' in window && !reduce) root.classList.add('js-reveal');
       if (!reduce) root.classList.add('js-loader');
     })();
   </script>
 
-  <!-- Loading screen: static markup + inline CSS so it paints with the first frame and
-       lifts on its own timer (~1.1 s) without waiting for the JS bundle. App.jsx removes
-       the node afterwards. Hidden entirely without JS or with reduced motion. -->
+  <!-- First-paint colours and the loading screen: static markup + inline CSS so it paints with
+       the first frame and lifts on its own timer (under a second) without waiting for the JS
+       bundle. App.jsx removes the node afterwards. Hidden without JS or with reduced motion.
+       Colours are literal here because the token stylesheet may not have loaded yet. -->
   <style>
+    html { background: #F4F7FF; }
+    html[data-theme='dark'] { background: #060A1C; }
     .loader { display: none; }
     .js-loader .loader {
       position: fixed; inset: 0; z-index: 9999;
-      display: flex; align-items: center; justify-content: center;
-      background: #FAFAF9;
-      animation: loader-out 400ms cubic-bezier(0.16, 1, 0.3, 1) 750ms forwards;
+      display: grid; place-items: center;
+      background: #F4F7FF;
+      animation: loader-out 380ms cubic-bezier(0.16, 1, 0.3, 1) 520ms forwards;
     }
-    .loader__mark {
-      width: 72px; height: 72px;
-      filter: drop-shadow(0 12px 28px rgb(0 0 0 / 0.18));
-      animation: loader-pulse 1.15s cubic-bezier(0.4, 0, 0.2, 1) 1;
-    }
-    .loader__bg { fill: #111113; }
-    .loader__text { fill: #FAFAF9; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .loader__bar { fill: #0F766E; transform-origin: 32px 49.5px; animation: loader-bar 1.15s cubic-bezier(0.4, 0, 0.2, 1) 1; }
-    @media (prefers-color-scheme: dark) {
-      .js-loader .loader { background: #0C0D0D; }
-      .loader__bg { fill: #EDEDEA; }
-      .loader__text { fill: #0C0D0D; }
-      .loader__bar { fill: #2DD4BF; }
-    }
-    @media (max-width: 600px) { .loader__mark { width: 56px; height: 56px; } }
+    .loader__mark { width: 64px; height: 68px; animation: loader-in 600ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .loader__line { fill: none; stroke: #2346D8; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .loader__gold { fill: none; stroke: #A87A1F; stroke-width: 1.4; stroke-linecap: round; }
+    .loader__bead { fill: #A87A1F; }
+    .loader__dot { fill: #2346D8; }
+    [data-theme='dark'].js-loader .loader { background: #060A1C; }
+    [data-theme='dark'] .loader__line { stroke: #7C9FFF; }
+    [data-theme='dark'] .loader__gold { stroke: #E2BF6E; }
+    [data-theme='dark'] .loader__bead { fill: #E2BF6E; }
+    [data-theme='dark'] .loader__dot { fill: #7C9FFF; }
     @keyframes loader-out { to { opacity: 0; visibility: hidden; pointer-events: none; } }
-    @keyframes loader-pulse {
-      0% { opacity: 0.55; transform: scale(0.95); }
-      50% { opacity: 1; transform: scale(1.05); }
-      100% { opacity: 0.55; transform: scale(0.95); }
-    }
-    @keyframes loader-bar { 0%, 100% { transform: scaleX(0.35); } 50% { transform: scaleX(1); } }
+    @keyframes loader-in { from { opacity: 0; transform: translate3d(-14px, 0, 0); } }
   </style>
 
-  <!-- Fonts: two families, loaded without blocking first paint -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="dns-prefetch" href="https://api.github.com">
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-  </noscript>
+  <!-- Fonts are self-hosted (src/index.css). Only the display face used above the fold is preloaded. -->
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2">
 
   <!-- Fallback structured data for the dev server; the production build replaces this
        with a full graph generated from src/data (see src/seo.js, scripts/prerender.mjs). -->
@@ -118,10 +117,19 @@
 </head>
 <body>
   <div class="loader" id="loader" aria-hidden="true">
-    <svg class="loader__mark" viewBox="0 0 64 64" width="72" height="72" focusable="false">
-      <rect class="loader__bg" width="64" height="64" rx="14"/>
-      <text class="loader__text" x="32" y="41" text-anchor="middle" font-size="26" font-weight="600" letter-spacing="-1">VS</text>
-      <rect class="loader__bar" x="18" y="48" width="28" height="3" rx="1.5"/>
+    <!-- Byte, the site's chip character (src/components/Chomper.jsx), drawn statically -->
+    <svg class="loader__mark" viewBox="-18 -20 36 38" focusable="false">
+      <g transform="translate(-10 0)">
+        <g transform="rotate(-8)">
+          <path class="loader__gold" d="M6 -10V-13.4"/>
+          <circle class="loader__bead" cx="6" cy="-14.6" r="1.5"/>
+          <path class="loader__line" d="M0 0V-5Q0 -10 5 -10H15Q20 -10 20 -5V-2.4L10.5 0"/>
+          <circle class="loader__dot" cx="13.2" cy="-5.2" r="1.55"/>
+        </g>
+        <g transform="rotate(8)">
+          <path class="loader__line" d="M0 0V5Q0 10 5 10H15Q20 10 20 5V2.4L10.5 0M6 10V12.8M13.5 10V12.8"/>
+        </g>
+      </g>
     </svg>
   </div>
   <div id="root"></div>

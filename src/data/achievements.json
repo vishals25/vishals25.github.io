@@ -1,14 +1,23 @@
 [
   {
     "kind": "Publication",
+    "layout": "citation",
     "title": "Data-Driven Habitat Suitability Analysis of Hornbills Using Machine Learning Techniques",
     "detail": "Co-author · Conference proceedings, Coimbatore Institute of Technology",
     "date": "2024",
-    "link": "https://github.com/vishals25/hornbill-suitability-analysis-using-autoencoders"
+    "link": "https://github.com/vishals25/hornbill-suitability-analysis-using-autoencoders",
+    "linkLabel": "Code on GitHub"
   },
   {
     "kind": "Academic",
+    "layout": "record",
     "title": "B.E. Computer Science, CGPA 8.86 / 10",
+    "heading": "B.E. Computer Science",
+    "figure": {
+      "label": "CGPA",
+      "value": "8.86",
+      "outOf": "10"
+    },
     "detail": "Coimbatore Institute of Technology",
     "date": "2022 – 2026",
     "link": ""

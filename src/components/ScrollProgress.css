@@ -1,0 +1,35 @@
+/* A thin royal line along the top edge that fills as the page scrolls */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-progress);
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scroll-progress__runner {
+  position: absolute;
+  inset: 0;
+  background: var(--grad-royal);
+  transform: translate3d(calc((var(--p, 0) - 1) * 100%), 0, 0);
+  will-change: transform;
+}
+
+/* Gold tip on the leading end */
+.scroll-progress__disc {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 18px;
+  height: 100%;
+  background: var(--gold);
+}
+
+@media (forced-colors: active) {
+  .scroll-progress__runner {
+    background: Highlight;
+  }
+}

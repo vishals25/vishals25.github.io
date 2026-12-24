@@ -5,8 +5,8 @@
   "start_url": "__BASE__",
   "scope": "__BASE__",
   "display": "standalone",
-  "background_color": "#0C0D0D",
-  "theme_color": "#0C0D0D",
+  "background_color": "#F4F7FF",
+  "theme_color": "#F4F7FF",
   "icons": [
     { "src": "__BASE__icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "__BASE__icon-512.png", "sizes": "512x512", "type": "image/png" },
