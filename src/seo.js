@@ -7,7 +7,7 @@ import projects from './data/projects.json';
 import skills from './data/skills.json';
 
 // Set VITE_SITE_URL (origin + base path, trailing slash) in .env or the deploy workflow.
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://vishals25.github.io/').replace(/\/?$/, '/');
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://svishal.in/').replace(/\/?$/, '/');
 
 export function structuredData() {
   const current = experience[0];

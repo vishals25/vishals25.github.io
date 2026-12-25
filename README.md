@@ -1,7 +1,7 @@
 # Vishal S — Portfolio
 
 Personal portfolio of Vishal S, a software engineer based in Coimbatore, India.
-Live at **https://vishals25.github.io/** (see [Deployment](#deployment) for the base-path rules).
+Live at **https://svishal.in/** (see [Deployment](#deployment) for the base-path rules).
 
 A single-page site built with **React 19 + Vite** and plain CSS: no UI libraries, no icon packages, no router dependency, content bundled at build time.
 
@@ -107,7 +107,7 @@ The build takes two settings, both with sensible local defaults:
 | Setting         | Where                         | Default                        | Meaning                                              |
 |-----------------|-------------------------------|--------------------------------|------------------------------------------------------|
 | `BASE_PATH`     | environment (`vite.config.js`)| `/`                            | Path prefix for assets and routes (`/` or `/<repo>/`) |
-| `VITE_SITE_URL` | `.env` or environment         | `https://vishals25.github.io/` | Canonical URL (origin + base path, trailing slash)    |
+| `VITE_SITE_URL` | `.env` or environment         | `https://svishal.in/` | Canonical URL (origin + base path, trailing slash)    |
 
 Asset URLs in components use `import.meta.env.BASE_URL`; absolute URLs (canonical, Open Graph,
 JSON-LD, sitemap, manifest) use `VITE_SITE_URL`. To build for a project page instead of the root:
@@ -148,7 +148,7 @@ in all three setups:
 |-----------------------------------------|---------------------------------------|---------------------------------------------------------|
 | Repo named `vishals25.github.io`        | `https://vishals25.github.io/`        | Rename this repo (Settings → General → Repository name) |
 | Any other repo name, e.g. `portfolio`   | `https://vishals25.github.io/portfolio/` | Nothing; base path becomes `/portfolio/`             |
-| Custom domain                           | `https://<domain>/`                   | Add `public/CNAME` containing the domain and point DNS at GitHub Pages |
+| Custom domain                           | `https://<domain>/`                   | **Current setup** (`svishal.in`). Add `public/CNAME` containing the domain and point DNS at GitHub Pages |
 
 Serving at the root needs the repo to be the user site (`<owner>.github.io`); GitHub Pages has no
 other way to put a project repo at the root. After renaming, the old `/portfolio/` URL stops
