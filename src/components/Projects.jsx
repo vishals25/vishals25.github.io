@@ -78,30 +78,45 @@ function Flow({ steps, name }) {
   );
 }
 
+// One paragraph (a string) or several (a list)
+function Prose({ text }) {
+  return (
+    <div className="pj-prose">
+      {[text].flat().map((p) => <p key={p}>{p}</p>)}
+    </div>
+  );
+}
+
 function LeadList({ items }) {
   return (
     <ul className="bullets">
-      {items.map(({ lead, text }) => (
+      {items.map(({ lead, text, points }) => (
         <li key={lead}>
-          <strong>{lead}.</strong> {text}
+          {points ? (
+            <>
+              <strong>{lead}</strong>
+              <ul className="bullets">
+                {points.map((point) => <li key={point}>{point}</li>)}
+              </ul>
+            </>
+          ) : (
+            <><strong>{lead}.</strong> {text}</>
+          )}
         </li>
       ))}
     </ul>
   );
 }
 
-// Personal projects link to their source; client work shows a quiet note instead.
-function Provenance({ project }) {
-  if (project.links?.github) {
-    return (
-      <a className="text-link pj-source" href={project.links.github} target="_blank" rel="noopener noreferrer">
-        <GitHubIcon /> Source
-        <span className="sr-only"> code for {project.name} on GitHub (opens in a new tab)</span>
-      </a>
-    );
-  }
-  if (project.confidentiality) return <span className="pj-note">{project.confidentiality}</span>;
-  return null;
+// Projects with a public repository link to their source.
+function SourceLink({ project }) {
+  if (!project.links?.github) return null;
+  return (
+    <a className="text-link pj-source" href={project.links.github} target="_blank" rel="noopener noreferrer">
+      <GitHubIcon /> Source
+      <span className="sr-only"> code for {project.name} on GitHub (opens in a new tab)</span>
+    </a>
+  );
 }
 
 const no = (index) => String(index + 1).padStart(2, '0');
@@ -127,8 +142,8 @@ const onEscape = (fn) => (e) => {
 
 // A card never changes size or place: opening it only marks it as selected.
 function ProjectCard({ project, index, open, hidden, onToggle, onClose }) {
-  const { id, name, stack = [] } = project;
-  const extraTags = stack.length - PREVIEW_TAGS;
+  const { id, name, stack = [], cardTags = PREVIEW_TAGS } = project;
+  const extraTags = stack.length - cardTags;
   const badges = [KIND_LABEL[project.kind], project.categories.includes('ai-ml') ? 'AI and ML' : null].filter(Boolean);
 
   return (
@@ -167,7 +182,7 @@ function ProjectCard({ project, index, open, hidden, onToggle, onClose }) {
           </h3>
           <p className="pj-card__summary">{project.summary}</p>
           <ul className="tags pj-card__tags" aria-label={'Main technologies in ' + name}>
-            {stack.slice(0, PREVIEW_TAGS).map((t) => (
+            {stack.slice(0, cardTags).map((t) => (
               <li key={t} className="tag">{t}</li>
             ))}
             {extraTags > 0 && (
@@ -184,7 +199,7 @@ function ProjectCard({ project, index, open, hidden, onToggle, onClose }) {
             <span className="pj-card__plus" />
             {open ? 'Close case study' : 'Read case study'}
           </span>
-          <Provenance project={project} />
+          <SourceLink project={project} />
         </div>
       </article>
     </li>
@@ -234,7 +249,7 @@ function Study({ project, index, phase, col, cols, onClose, onClosed }) {
               <p className="label pj-panel__kicker">
                 <span className="num" aria-hidden="true">{no(index)}</span> Case study
               </p>
-              <h4 id={id + '-study-title'} className="pj-panel__title" tabIndex={-1}>{name}</h4>
+              <h4 id={id + '-study-title'} className="pj-panel__title" tabIndex={-1}>{project.title ?? name}</h4>
               <button
                 type="button"
                 className="pj-panel__x"
@@ -257,9 +272,15 @@ function Study({ project, index, phase, col, cols, onClose, onClosed }) {
             )}
 
             <div className="blocks blocks--ruled pj-blocks">
+              {project.overview && (
+                <section className="block">
+                  <h5 className="label">Overview</h5>
+                  <Prose text={project.overview} />
+                </section>
+              )}
               <section className="block">
-                <h5 className="label">Problem</h5>
-                <p>{project.problem}</p>
+                <h5 className="label">The problem</h5>
+                <Prose text={project.problem} />
               </section>
               <section className="block">
                 <h5 className="label">What I built</h5>
@@ -267,7 +288,7 @@ function Study({ project, index, phase, col, cols, onClose, onClosed }) {
               </section>
               {pipeline?.length > 0 && (
                 <section className="block pj-block--wide">
-                  <h5 className="label">How it flows</h5>
+                  <h5 className="label">How it works</h5>
                   <Flow steps={pipeline} name={name} />
                 </section>
               )}
@@ -276,7 +297,7 @@ function Study({ project, index, phase, col, cols, onClose, onClosed }) {
                 <LeadList items={project.impact} />
               </section>
               <section className="block">
-                <h5 className="label">Stack</h5>
+                <h5 className="label">Technical stack</h5>
                 <ul className="tags">
                   {stack.map((t) => (
                     <li key={t} className="tag">{t}</li>
@@ -547,8 +568,9 @@ export default function Projects({ projects }) {
             <p className="label" data-index="03">Projects</p>
             <h2 id="projects-title">Selected <em>work</em></h2>
             <p>
-              Client platforms, described by their domain, and personal projects. Open any card
-              for its case study: the problem, what I built, the impact and the stack.
+              A collection of projects from my professional work and personal experiments. Explore
+              the platforms and tools I&rsquo;ve worked on, the problems they solve, the engineering
+              behind them, and the impact they create.
             </p>
           </header>
 

@@ -12,46 +12,46 @@
         "period": "Jun 2026 – Present",
         "highlights": [
           {
-            "lead": "Production features",
-            "text": "Engineered and delivered production features on the legacy Rails pension application: cron job scheduling, MFA integration and Ping Identity authentication workflows."
+            "lead": "Production engineering",
+            "text": "Engineered and delivered production features for an enterprise Ruby on Rails pension platform, including cron job scheduling, MFA integration, and Ping Identity authentication workflows."
           },
           {
-            "lead": "Application flow redesign",
-            "text": "Redesigned the pension-application flow with targeted UX improvements, cutting partial and incomplete submissions by over 75%."
+            "lead": "Application flow improvements",
+            "text": "Redesigned parts of the pension application journey through targeted UX improvements, reducing partial and incomplete submissions."
           },
           {
-            "lead": "Data integrity fix",
-            "text": "Eliminated a critical database inconsistency where pre-approval registrations persisted alongside approved user records, restoring 100% data integrity for the affected flow."
+            "lead": "Data integrity",
+            "text": "Resolved a critical database inconsistency involving pre-approval registrations and approved user records, ensuring consistent persistence across the registration workflow."
           },
           {
-            "lead": "Several client platforms",
-            "text": "The work now spans several client platforms: micro-finance lending, student housing and legal tech."
+            "lead": "Cross-domain experience",
+            "text": "Expanded my work across client platforms in microfinance lending, student housing, and legal technology, contributing to development, maintenance, and production support."
           }
         ],
         "change": "Converted to full-time"
       },
       {
-        "title": "SDE Intern",
+        "title": "Software Development Engineer Intern",
         "employment": "Internship",
         "period": "Dec 2025 – May 2026",
         "highlights": [
           {
-            "lead": "Edge cases and fixes",
-            "text": "Resolved edge cases in the pension-application and online-registration flows and shipped day-to-day production bug fixes in a large legacy codebase."
+            "lead": "Production bug fixes",
+            "text": "Investigated and resolved edge cases and functional issues in a large legacy pension application codebase."
           },
           {
             "lead": "Docker migration",
-            "text": "Helped set up the project’s initial Docker migration, moving development onto containerised environments."
+            "text": "Helped establish the project’s initial Docker-based development environment, improving consistency across development setups."
           },
           {
             "lead": "On-premise delivery",
-            "text": "Delivered inside a locked-down on-premise environment (VPN and remote desktop), coordinating with database, infrastructure and DevOps owners to unblock fixes."
+            "text": "Worked within a restricted on-premise environment involving VPN and remote desktop access, coordinating with database, infrastructure, and DevOps teams to deliver changes."
           }
         ],
         "change": "Joined as an intern"
       }
     ],
-    "summary": "Enterprise Ruby on Rails pension platform that handles applications and online registration for thousands of plan members. Joined as an intern and converted to a full-time SDE in Jun 2026.",
+    "summary": "Enterprise software development across pension administration, lending, student housing, and legal technology.",
     "tech": [
       "Ruby on Rails",
       "PostgreSQL",

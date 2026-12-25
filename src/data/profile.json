@@ -1,8 +1,8 @@
 {
   "name": "Vishal S",
   "role": "Software Engineer",
-  "headline": "I build backend systems for finance and operations teams, and AI tools that cite their sources.",
-  "summary": "At Rootquotient Technologies I work on client platforms in lending, student housing, legal and pensions, mostly in Ruby and Python with React on the frontend. On the side I build AI assistants that answer from a team’s own documents.",
+  "headline": "I build backend systems for finance and operations teams, and AI-powered tools that turn knowledge into actionable answers.",
+  "summary": "At Rootquotient Technologies, I build and maintain software platforms across lending, student housing, legal, and pensions, primarily using Ruby and Python with React on the frontend. Alongside my work, I build AI assistants that help teams access, organise, and interact with their knowledge through intelligent search and conversational interfaces.",
   "stack": [
     "Ruby on Rails",
     "Python",
@@ -27,8 +27,8 @@
   "contactFormEndpoint": "",
   "about": {
     "title": "The short *version*",
-    "statement": "I like systems that keep working after they ship.",
-    "summary": "I’m a backend-leaning software engineer at Rootquotient Technologies, working mostly in Ruby and Python on client platforms in lending, housing, legal and pensions.",
+    "statement": "I enjoy solving problems where correctness, reliability, and maintainability matter.",
+    "summary": "I care about what happens beyond deployment and how systems evolve as requirements change.",
     "stats": [
       {
         "value": "5",
@@ -51,19 +51,19 @@
         "items": [
           {
             "lead": "Backend and APIs.",
-            "text": "I build the services behind web and mobile apps, mostly with Rails, Django and FastAPI on PostgreSQL."
+            "text": "I build the services behind web and mobile applications using Rails, Django, and FastAPI, backed by PostgreSQL."
           },
           {
-            "lead": "Money and ledgers.",
-            "text": "Payments, charges, settlements and invoices that have to add up, plus safe repairs for the records that did not."
+            "lead": "Financial systems.",
+            "text": "I work on payments, charges, settlements, and invoices where data consistency matters, including investigating and safely correcting production records."
           },
           {
-            "lead": "Security hardening.",
-            "text": "Access checks, rate limits and security patches after an external review, each with tests."
+            "lead": "Security and reliability.",
+            "text": "I implement access controls, rate limiting, and fixes for security issues identified in external reviews, with tests to prevent regressions."
           },
           {
-            "lead": "AI that cites sources.",
-            "text": "OnboardAI, built with one collaborator, answers questions from a team’s wiki and chat on local models and links every source."
+            "lead": "AI-powered knowledge systems.",
+            "text": "I built an AI assistant that connects team wikis and chat, retrieves relevant information using LLMs, and provides source-linked answers."
           }
         ]
       },
@@ -97,15 +97,15 @@
         "items": [
           {
             "lead": "New opportunities.",
-            "text": "I’m a Software Development Engineer at Rootquotient Technologies and open to new roles."
+            "text": "I’m currently a Software Development Engineer at Rootquotient Technologies and open to opportunities where I can grow as an engineer and contribute to meaningful products."
           },
           {
-            "lead": "Backend-leaning work.",
-            "text": "Ruby or Python services where correct data, tests and automated checks are part of the job."
+            "lead": "Backend engineering.",
+            "text": "Roles focused on Ruby or Python, building reliable APIs and services with an emphasis on data integrity, testing, and maintainability."
           },
           {
             "lead": "Applied AI.",
-            "text": "AI features that answer from real documents and show their sources, like the ones I build on the side."
+            "text": "Opportunities to build practical AI applications using LLMs, RAG, and real-world data, particularly systems that provide reliable, source-backed answers."
           }
         ],
         "cta": {

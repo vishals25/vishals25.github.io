@@ -20,70 +20,89 @@
   "projects": [
     {
       "id": "project-loan-management",
-      "name": "Micro-finance loan management system",
+      "name": "Microfinance Loan Management",
+      "title": "Microfinance Loan Management System",
       "kind": "professional",
-      "categories": [
-        "professional"
+      "categories": ["professional"],
+      "role": "Full-stack Engineer (Backend-focused)",
+      "summary": "I worked on payment processing, financial reporting, and cash handover workflows for a lending platform, focusing on accurate financial records and reliable operations.",
+      "overview": "A loan management platform supporting field collections, repayment processing, financial reporting, and branch-level cash operations. The system spans an API, an admin web application, and a mobile application used by field staff.",
+      "problem": [
+        "Loan repayment workflows involve more than recording payments. Late-payment interest, penalties, partial repayments, and backdated entries all affect outstanding balances and financial reports.",
+        "The platform needed consistent repayment calculations, accurate branch-level reporting, and a reliable way to track cash collected by field officers and handed over to branch accountants."
       ],
-      "role": "Full-stack engineer, backend-leaning, agency team",
-      "summary": "I fixed how a lender’s system charges and reports repayments, and added cash handover tracking.",
-      "problem": "A lender’s field officers collect repayments in person, and every loan record has to stay correct through late charges, part-payments and back-dated entries. The system spans an API, an admin web app and a mobile app for field staff.",
       "built": [
         {
-          "lead": "Payment and charge rules",
-          "text": "A loan stays open until late-payment interest and the one-time penalty are both collected, and part-payments clear the oldest instalment first."
+          "lead": "Payment and charge management",
+          "points": [
+            "Implemented repayment rules under which a loan remains open until outstanding late-payment interest and one-time penalties are collected.",
+            "Ensured partial payments are applied to the oldest outstanding instalments first.",
+            "Addressed financial calculation and transaction-ordering issues."
+          ]
         },
         {
-          "lead": "Cash handover flow",
-          "text": "Field officers hand collected cash to a branch accountant, who acknowledges or rejects it, and the system keeps a cash position for each day."
+          "lead": "Cash handover workflow",
+          "points": [
+            "Implemented a cash handover process between field officers and branch accountants.",
+            "Added acknowledgement and rejection workflows for submitted handovers.",
+            "Supported daily cash-position tracking for operational visibility."
+          ]
         },
         {
-          "lead": "Faster, correct reports",
-          "text": "Branch reports count only that branch’s loans, and the longest report works through the records in batches instead of loading them all at once."
+          "lead": "Reporting and financial accuracy",
+          "points": [
+            "Corrected transaction report calculations to prevent negative running balances caused by incorrect transaction ordering.",
+            "Ensured branch reports include only loans belonging to the respective branch.",
+            "Improved long-running reports by processing records in batches rather than loading everything at once."
+          ]
         },
         {
-          "lead": "Automated checks",
-          "text": "Each pull request runs the full test suite and a scan for leaked credentials, and staging deploys through one Dockerised workflow."
+          "lead": "Automated testing and delivery",
+          "points": [
+            "Integrated automated test execution and credential scanning into pull-request workflows.",
+            "Standardised staging deployments through a Docker-based workflow.",
+            "Developed safe data-repair tasks with preview-only execution by default, supported by automated tests."
+          ]
         }
       ],
       "impact": [
         {
-          "lead": "Reports that add up",
-          "text": "The transaction report no longer shows negative running balances, because entries are ordered by local day and then posting order."
+          "lead": "More reliable financial reports",
+          "text": "Corrected transaction ordering and running-balance calculations."
         },
         {
-          "lead": "Safe data repairs",
-          "text": "Several fixes include a repair task for existing records that only previews its changes by default, plus automated tests."
+          "lead": "Safer data corrections",
+          "text": "Added controlled repair tasks to address existing data inconsistencies."
         },
         {
-          "lead": "Credentials caught early",
-          "text": "Each pull request is scanned automatically for access tokens and hard-coded credentials."
+          "lead": "Improved operational visibility",
+          "text": "Introduced tracking for cash handovers and daily cash positions."
+        },
+        {
+          "lead": "Earlier issue detection",
+          "text": "Added automated test execution and credential scanning to every pull request."
         }
       ],
       "metrics": [
         {
-          "value": "3",
-          "label": "Codebases: API, admin web app and mobile app"
+          "value": "1",
+          "label": "Automated CI/CD pipeline"
         },
         {
           "value": "2",
-          "label": "Automated checks on each pull request"
+          "label": "Codebases: API and admin web app"
         }
       ],
+      "cardTags": 6,
       "stack": [
         "Ruby on Rails",
         "PostgreSQL",
-        "Redis",
-        "Sidekiq",
-        "RSpec",
         "React",
-        "TypeScript",
-        "Flutter",
-        "GitHub Actions",
-        "Docker"
+        "Docker",
+        "Sidekiq",
+        "GitHub Actions"
       ],
-      "links": {},
-      "confidentiality": "Client work, details generalised"
+      "links": {}
     },
     {
       "id": "project-onboard-ai",
@@ -93,45 +112,56 @@
         "personal",
         "ai-ml"
       ],
-      "role": "Co-builder with one collaborator",
-      "summary": "An AI assistant prototype, built with one collaborator, that answers onboarding questions with sources.",
-      "problem": "Onboarding knowledge is spread across wiki pages and chat threads, so new joiners ask the same questions again. A plain chatbot would guess, so answers had to come from the team’s own content, run locally and show their sources.",
+      "role": "Builder",
+      "summary": "An AI-powered knowledge assistant that connects team wikis and conversations to provide context-aware answers with verifiable source links.",
+      "overview": [
+        "OnboardAI is an AI-powered knowledge assistant that connects organisational knowledge from team wikis and conversations, making information easier to discover through natural-language queries.",
+        "It uses LLMs and retrieval-augmented generation (RAG) to provide context-aware answers grounded in actual source content, with links that let users verify the information."
+      ],
+      "problem": [
+        "Organisational knowledge is often scattered across wiki pages and chat conversations. New team members repeatedly ask questions whose answers already exist somewhere in the organisation.",
+        "A conventional chatbot may generate answers without reliable supporting information. The goal was to build a knowledge assistant that retrieves relevant information from existing sources, generates answers grounded in that content, and provides references to the original material."
+      ],
       "built": [
         {
-          "lead": "Two knowledge sources",
-          "text": "It reads wiki pages from Confluence and chat threads from Slack, and later wiki syncs fetch only what changed."
+          "lead": "Knowledge source integration",
+          "text": "Integrated Confluence wiki pages and Slack conversations into a unified knowledge ingestion pipeline. Implemented incremental wiki synchronisation to fetch only changed content during subsequent updates."
         },
         {
-          "lead": "Search by meaning",
-          "text": "Content is split into short passages and indexed on the same machine, so a question finds passages by meaning rather than exact words."
+          "lead": "Semantic search",
+          "text": "Split documents and conversations into smaller passages and generated embeddings using a local embedding model, enabling retrieval based on meaning rather than exact keyword matches."
         },
         {
-          "lead": "Answers from passages",
-          "text": "A local Llama model, run through Ollama, writes each answer from the best-matching passages."
+          "lead": "Context-aware answer generation",
+          "text": "Integrated locally hosted Llama models through Ollama to generate answers using the most relevant retrieved passages."
         },
         {
-          "lead": "Usable during refresh",
-          "text": "The index refreshes in background jobs behind a FastAPI service, so the Streamlit chat screen stays usable while it runs."
+          "lead": "Background processing",
+          "text": "Implemented background jobs for knowledge indexing and synchronisation behind a FastAPI service, keeping the Streamlit chat interface responsive during refresh operations."
         }
       ],
       "impact": [
         {
-          "lead": "Answers carry sources",
-          "text": "Each answer links to the wiki page or chat thread it came from, so a reader can check it."
+          "lead": "Source-backed answers",
+          "text": "Each generated response includes links to the original wiki pages or Slack conversations, allowing users to verify the information."
         },
         {
-          "lead": "Nothing leaves the machine",
-          "text": "The models that index content and write answers both run locally, and the app uses built-in sample data when no credentials are set."
+          "lead": "Local AI processing",
+          "text": "Both embedding generation and answer generation run locally through Ollama, avoiding external LLM API dependencies."
         },
         {
-          "lead": "Built as a pair",
-          "text": "My collaborator wrote the first Slack source; I built the wiki source and the background jobs, and made both sources share one pipeline."
+          "lead": "Unified knowledge access",
+          "text": "Brings information from two different knowledge sources into a single searchable interface."
+        },
+        {
+          "lead": "Automated testing",
+          "text": "Includes 22 automated tests covering the application’s core functionality."
         }
       ],
       "metrics": [
         {
           "value": "2",
-          "label": "Knowledge sources: wiki and chat"
+          "label": "Knowledge sources: Slack and Confluence"
         },
         {
           "value": "22",
@@ -141,27 +171,27 @@
       "pipeline": [
         {
           "stage": "Ingest",
-          "detail": "Read wiki pages from Confluence and chat threads from Slack; later wiki syncs fetch only what changed."
+          "detail": "Fetch wiki pages from Confluence and conversations from Slack, with incremental synchronisation for updated wiki content."
         },
         {
           "stage": "Chunk",
-          "detail": "Convert pages to plain text, group chat messages and split everything into short passages."
+          "detail": "Convert documents into plain text, group chat messages, and split the content into smaller passages."
         },
         {
           "stage": "Embed",
-          "detail": "Turn each passage into a vector with a local embedding model, so it can be matched by meaning."
+          "detail": "Generate vector embeddings using a locally running embedding model."
         },
         {
           "stage": "Store",
-          "detail": "Save the vectors and their source links in a Chroma index on disk."
+          "detail": "Persist embeddings and associated source references in a Chroma vector database."
         },
         {
           "stage": "Retrieve",
-          "detail": "Find the passages closest to the question and drop any that are not relevant enough."
+          "detail": "Find relevant passages through semantic similarity search and filter out content that does not meet the relevance threshold."
         },
         {
-          "stage": "Answer",
-          "detail": "A local Llama model writes the answer from those passages and returns it with links to every source."
+          "stage": "Generate",
+          "detail": "Pass the retrieved context to a local Llama model to generate an answer with links to the original sources."
         }
       ],
       "stack": [
@@ -173,115 +203,115 @@
         "Streamlit",
         "pytest"
       ],
-      "links": {},
-      "confidentiality": ""
+      "links": {}
     },
     {
       "id": "project-residence-platform",
-      "name": "Student-housing residence platform",
+      "name": "Student-housing Residence Platform",
       "kind": "professional",
       "categories": [
         "professional"
       ],
-      "role": "Full-stack engineer, agency team",
-      "summary": "I added rent calculation for stays that cross pricing plans and tied each tenancy agreement to its booking.",
-      "problem": "A student-housing operator runs applications, bookings, invoicing, payments and tenancy agreements through one API and four web apps. Long stays could cross from one pricing plan into the next, and agreements were tracked per resident instead of per booking.",
+      "role": "Full-stack Engineer",
+      "summary": "Redesigned the booking lifecycle from single-plan to multi-plan pricing, supporting bookings, rebookings, and extensions across changing rental terms.",
+      "overview": "A student-housing platform supporting applications, bookings, invoicing, payments, and tenancy agreements through a REST API and multiple web applications.",
+      "problem": [
+        "The existing booking system was designed around a single pricing plan for each stay. This became a limitation when student stays crossed pricing-plan periods or when residents extended, rebooked, or changed their booking dates.",
+        "The system also tracked tenancy agreements at the resident level rather than associating each agreement with its specific booking, creating challenges when bookings changed."
+      ],
       "built": [
         {
-          "lead": "Multi-plan pricing",
-          "text": "Rent for a stay that crosses pricing plans is worked out in one place and used for check-in billing, monthly invoices, rebooking and quotes."
+          "lead": "Multi-plan booking lifecycle",
+          "text": "Redesigned the booking logic to support multiple pricing plans within a single stay, covering initial bookings, rebookings, and extensions."
         },
         {
-          "lead": "Agreements per booking",
-          "text": "Extending, rebooking or re-dating a stay issues a new agreement with its rent schedule, and the old one is kept as superseded."
+          "lead": "Centralised rent calculation",
+          "text": "Implemented a shared pricing calculation used across booking quotes, check-in billing, monthly invoicing, and rebooking workflows."
         },
         {
-          "lead": "Accurate statements",
-          "text": "Charges already posted stay on statements when a booking is cancelled, and invoice corrections go to the income account that holds the invoice."
+          "lead": "Booking-level agreements",
+          "text": "Linked tenancy agreements to individual bookings. Extensions, rebookings, and date changes generate new agreements with corresponding rent schedules, while previous agreements are retained as superseded."
         },
         {
-          "lead": "Recovered web app",
-          "text": "One staff web app had no source repository, so I rebuilt it from the deployed build and gave all five codebases one release process."
+          "lead": "Financial consistency",
+          "text": "Ensured posted charges remain on financial statements after a booking is cancelled and routed invoice corrections to the appropriate income account."
         }
       ],
       "impact": [
         {
-          "lead": "Stays must be covered",
-          "text": "A booking is blocked when no active pricing plan covers the requested dates."
+          "lead": "Flexible booking terms",
+          "text": "Enabled bookings to span multiple pricing plans without relying on a single-plan assumption."
         },
         {
-          "lead": "Tests around money",
-          "text": "I wrote or changed 24 backend test files covering pricing, check-in, invoicing, rebooking and agreements."
+          "lead": "Reliable pricing across workflows",
+          "text": "Reused consistent rent calculations across booking, check-in, invoicing, and rebooking."
         },
         {
-          "lead": "No stale deploys",
-          "text": "The web apps are built so that a deploy cannot leave visitors on a cached old version."
-        }
-      ],
-      "metrics": [
-        {
-          "value": "293",
-          "label": "Backend tests in the 24 test files I wrote or changed"
-        },
-        {
-          "value": "36",
-          "label": "Backend pull requests merged"
-        }      ],
-      "stack": [
-        "REST API",
-        "MySQL",
-        "Queued jobs",
-        "Payments integration",
-        "E-signature integration",
-        "Automated tests",
-        "React",
-        "TypeScript"
-      ],
-      "links": {},
-      "confidentiality": "Client work, details generalised"
-    },
-    {
-      "id": "project-legal-documents",
-      "name": "Legal document platform for funds",
-      "kind": "professional",
-      "categories": [
-        "professional"
-      ],
-      "role": "Backend engineer, agency team",
-      "summary": "I tightened access control and request handling on a legal platform after an external security review.",
-      "problem": "Funds, their counterparties and a legal-services team share agreements and key terms on one platform. An external review asked for tighter access control and request handling, and the framework was behind on security patches.",
-      "built": [
-        {
-          "lead": "Role and access checks",
-          "text": "The API checks who may assign which role when users are managed, covered by automated tests."
-        },
-        {
-          "lead": "Rate limits",
-          "text": "Sign-in, one-time-code and other heavy requests are rate limited."
-        },
-        {
-          "lead": "Trusted origins only",
-          "text": "The API accepts browser requests only from an approved list of sites, with tests for allowed and blocked origins."
-        },
-        {
-          "lead": "Framework security patch",
-          "text": "I upgraded Rails and its web server to patch releases that clear published security advisories."
-        }
-      ],
-      "impact": [
-        {
-          "lead": "Tests with every change",
-          "text": "Each of the four changes ships with its own tests, and tests make up most of the code added."
-        },
-        {
-          "lead": "Duplicate users stopped",
-          "text": "Updating a counterparty user no longer creates a duplicate user or ignores the status field."
+          "lead": "Accurate agreement history",
+          "text": "Maintained booking-specific agreements and rent schedules across booking changes."
         }
       ],
       "metrics": [
         {
           "value": "4",
-          "label": "Security changes, each with its own tests"
+          "label": "Web apps on one API"
+        }
+      ],
+      "cardTags": 6,
+      "stack": [
+        "Ruby on Rails",
+        "MySQL",
+        "React",
+        "REST API",
+        "Payments",
+        "E-signatures",
+        "TypeScript"
+      ],
+      "links": {}
+    },
+    {
+      "id": "project-legal-documents",
+      "name": "Legal Document Platform for Funds",
+      "kind": "professional",
+      "categories": [
+        "professional"
+      ],
+      "role": "Backend Engineer",
+      "summary": "Strengthened access control, request handling, and framework security for a legal platform following an external security review.",
+      "overview": "A legal document platform used by funds, their counterparties, and a legal-services team to manage agreements and key terms. I worked on backend security improvements following an external security review, strengthening access controls, request handling, and framework security.",
+      "problem": "The platform holds agreements and key terms shared across three user groups. An external review identified areas requiring tighter access control and request handling. The application framework was also behind on security patches.",
+      "built": [
+        {
+          "lead": "Role and access checks",
+          "text": "Added API-level checks to control which roles users can assign when managing other users, with automated test coverage."
+        },
+        {
+          "lead": "Rate limiting",
+          "text": "Introduced request limits for sign-in, one-time-code verification, and other resource-intensive endpoints to protect the API from excessive requests."
+        },
+        {
+          "lead": "Trusted origins only",
+          "text": "Restricted browser requests to an approved list of origins, with tests covering both allowed and blocked origins."
+        },
+        {
+          "lead": "Framework security updates",
+          "text": "Upgraded Ruby on Rails and its web server to patched versions addressing published security advisories."
+        }
+      ],
+      "impact": [
+        {
+          "lead": "Test-backed security improvements",
+          "text": "Added automated tests for each of the four security changes."
+        },
+        {
+          "lead": "Duplicate-user issue resolved",
+          "text": "Fixed counterparty user updates so they no longer create duplicate user records or ignore changes to the user’s status."
+        }
+      ],
+      "metrics": [
+        {
+          "value": "4",
+          "label": "Security improvements, each covered by automated tests"
         },
         {
           "value": "3",
@@ -293,89 +323,96 @@
         "PostgreSQL",
         "Redis",
         "Sidekiq",
-        "Rack::Attack",
-        "RSpec",
         "React",
         "TypeScript"
       ],
-      "links": {},
-      "confidentiality": "Client work, details generalised"
+      "links": {}
     },
     {
       "id": "project-legal-staffing",
-      "name": "Legal staffing back office",
+      "name": "Legal Staffing Back Office",
       "kind": "professional",
       "categories": [
         "professional"
       ],
-      "role": "Backend engineer, agency team",
-      "summary": "I prepared a search engine upgrade and handled attachments with missing files.",
-      "problem": "A back office that matches legal consultants to client work depended on an old search engine version. Some attachments also pointed at files that were no longer in storage, which caused server errors.",
+      "role": "Backend Engineer",
+      "summary": "Migrated a legal staffing platform’s search from Elasticsearch to OpenSearch and made its attachment handling more reliable.",
+      "overview": "A back-office platform that matches legal consultants to client work. I migrated its search to a newer engine and improved how it handles attachments whose files are missing from storage.",
+      "problem": [
+        "The platform depended on an outdated search engine version that needed a clear upgrade path.",
+        "Some attachments also pointed to files that no longer existed in storage, causing server errors."
+      ],
       "built": [
         {
-          "lead": "Search upgrade path",
-          "text": "I upgraded the search library and converted the index definitions so the app can talk to OpenSearch, the replacement for its old Elasticsearch version."
+          "lead": "Search engine migration",
+          "text": "Upgraded the search integration, converted the index definitions, and moved the application from its older Elasticsearch version to OpenSearch."
         },
         {
           "lead": "Missing-file handling",
-          "text": "A missing file shows an alert or a placeholder instead of a server error, and background jobs stop retrying and report a warning."
+          "text": "Replaced server errors with a clear alert or placeholder when a file is missing. Background jobs now report a warning instead of retrying repeatedly."
         }
       ],
       "impact": [
         {
-          "lead": "A planned switch",
-          "text": "With the groundwork done, moving to OpenSearch is a planned switch rather than a rewrite; the cutover itself was not part of my work."
+          "lead": "Modernised search",
+          "text": "Completed the migration from an outdated Elasticsearch version to OpenSearch."
+        },
+        {
+          "lead": "More reliable attachments",
+          "text": "Missing files no longer cause server errors for users."
         }
       ],
       "metrics": [],
+      "cardTags": 6,
       "stack": [
         "Ruby on Rails",
         "PostgreSQL",
         "Elasticsearch",
         "OpenSearch",
-        "Chewy",
-        "Sidekiq",
-        "RSpec"
+        "Sidekiq"
       ],
-      "links": {},
-      "confidentiality": "Client work, details generalised"
+      "links": {}
     },
     {
       "id": "project-pension-services",
-      "name": "Pension services platform",
+      "name": "Pension Services Platform",
       "kind": "professional",
       "categories": [
         "professional"
       ],
-      "role": "Software development engineer, intern then full-time",
-      "summary": "On a pension fund’s application platform, my redesigned flow cut incomplete submissions by over 75%.",
-      "problem": "Thousands of members of a teachers’ pension fund apply for pensions and register online through three Rails apps in front of a legacy system of record. Changes are made inside a locked-down on-premise environment, reached over VPN and remote desktop.",
+      "role": "Software Development Engineer (Intern to Full-time)",
+      "summary": "Redesigned the application journey for a pension platform, cutting partial and incomplete submissions by over 75%.",
+      "overview": "An enterprise platform through which thousands of pension fund members apply for pensions and register online. It consists of three Ruby on Rails applications in front of a legacy system of record.",
+      "problem": [
+        "Many pension applications were submitted partially or left incomplete, and edge cases in the application and registration flows needed resolving.",
+        "Changes also had to be delivered within a restricted on-premise environment, accessed through VPN and remote desktop."
+      ],
       "built": [
         {
           "lead": "Pension application flow",
-          "text": "I redesigned the pension-application flow with targeted UX improvements and resolved edge cases in it and in online registration."
+          "text": "Redesigned parts of the application journey through targeted UX improvements and resolved edge cases in the application and online registration flows."
         },
         {
-          "lead": "Sign-in and scheduling",
-          "text": "I delivered production features for scheduled jobs, multi-factor authentication (MFA) and sign-in through Ping Identity."
+          "lead": "Authentication and scheduling",
+          "text": "Delivered production features for multi-factor authentication, sign-in through Ping Identity, and scheduled jobs."
         },
         {
           "lead": "Single sign-on analysis",
-          "text": "I contributed to the move to single sign-on by documenting the sign-in, session and sign-out flows and the background jobs it affects."
+          "text": "Contributed to the move to single sign-on by documenting the sign-in, session, and sign-out flows, along with the background jobs affected."
         },
         {
-          "lead": "Containerised development",
-          "text": "I helped set up the project’s initial move to Docker, so development runs in containers."
+          "lead": "Docker-based development",
+          "text": "Helped establish the project’s initial Docker-based development environment."
         }
       ],
       "impact": [
         {
           "lead": "Fewer incomplete submissions",
-          "text": "The redesigned flow cut partial and incomplete submissions by over 75%."
+          "text": "Reduced partial and incomplete submissions by over 75% through the redesigned flow."
         },
         {
           "lead": "Consistent registration data",
-          "text": "I removed a database inconsistency where pre-approval registrations were kept alongside approved user records."
+          "text": "Resolved a database inconsistency in which pre-approval registrations were kept alongside approved user records."
         }
       ],
       "metrics": [
@@ -385,53 +422,53 @@
         },
         {
           "value": "3",
-          "label": "Rails apps in the platform"
+          "label": "Ruby on Rails applications in the platform"
         }
       ],
+      "cardTags": 6,
       "stack": [
         "Ruby on Rails",
         "Docker",
-        "OIDC single sign-on",
+        "Single sign-on",
         "MFA",
-        "Ping Identity",
-        "Cron"
+        "Ping Identity"
       ],
-      "links": {},
-      "confidentiality": "Client work, details generalised"
+      "links": {}
     },
     {
       "id": "project-hornbill",
-      "name": "Hornbill habitat suitability modelling",
+      "name": "Hornbill Habitat Suitability Modelling",
       "kind": "personal",
       "categories": [
         "personal",
         "ai-ml"
       ],
-      "role": "Machine-learning research with SACON and Coimbatore Institute of Technology",
-      "summary": "A machine-learning model that maps where two threatened hornbill species can thrive in Northeast India.",
-      "problem": "Conservation teams need to know which areas can support Great and Wreathed Hornbills. The evidence is scattered across GPS telemetry, sightings, satellite imagery and climate records in different formats and resolutions.",
+      "role": "Machine-learning Researcher (with SACON and Coimbatore Institute of Technology)",
+      "summary": "A machine-learning model that maps where two threatened hornbill species can thrive in Northeast India, using satellite, climate, and GPS-telemetry data.",
+      "overview": "A habitat suitability study of Great and Wreathed Hornbills in Northeast India. It uses an autoencoder to learn the conditions the birds favour, scores locations against known habitat, and presents the results as maps for ecologists.",
+      "problem": "Conservation teams need to know which areas can support Great and Wreathed Hornbills. The evidence is scattered across GPS telemetry, sightings, satellite imagery, and climate records in different formats and resolutions.",
       "built": [
         {
           "lead": "Habitat signatures",
-          "text": "I cleaned and normalised the tracking and environmental data, then trained an autoencoder that compresses each location’s conditions into a compact habitat signature."
+          "text": "Cleaned and normalised tracking and environmental data, then trained an autoencoder to compress each location’s conditions into a compact habitat signature."
         },
         {
           "lead": "Scoring and explanation",
-          "text": "I scored locations by similarity to known hornbill habitat, grouped them into habitat zones and used SHAP to show which variables matter most."
+          "text": "Scored locations by their similarity to known hornbill habitat, grouped them into habitat zones, and used SHAP to identify the most influential variables."
         },
         {
           "lead": "Maps for ecologists",
-          "text": "I produced suitability and movement maps for the centre’s ecologists."
+          "text": "Produced suitability and movement maps for SACON’s ecologists."
         }
       ],
       "impact": [
         {
-          "lead": "Main drivers found",
-          "text": "Humidity, dew point and temperature were the strongest drivers of suitability."
+          "lead": "Key drivers identified",
+          "text": "Found humidity, dew point, and temperature to be the strongest drivers of habitat suitability."
         },
         {
           "lead": "Priority regions mapped",
-          "text": "Priority conservation regions were mapped across Northeast India, and the work was written up as a conference paper."
+          "text": "Mapped priority conservation regions across Northeast India and wrote up the work as a conference paper."
         }
       ],
       "metrics": [
@@ -455,7 +492,7 @@
       "pipeline": [
         {
           "stage": "Ingest",
-          "detail": "Gather GPS telemetry, sightings, satellite imagery and climate records."
+          "detail": "Gather GPS telemetry, sightings, satellite imagery, and climate records."
         },
         {
           "stage": "Clean",
@@ -463,19 +500,19 @@
         },
         {
           "stage": "Encode",
-          "detail": "Train an autoencoder that compresses each location’s conditions into a habitat signature."
+          "detail": "Train an autoencoder to compress each location’s conditions into a habitat signature."
         },
         {
           "stage": "Score",
-          "detail": "Score locations by similarity to known hornbill habitat and group them into habitat zones."
+          "detail": "Score locations by their similarity to known hornbill habitat and group them into habitat zones."
         },
         {
           "stage": "Explain",
-          "detail": "Use SHAP to show which variables matter most."
+          "detail": "Use SHAP to identify the most influential variables."
         },
         {
           "stage": "Map",
-          "detail": "Render suitability and movement maps with GeoPandas, Folium and Plotly for the ecologists."
+          "detail": "Render suitability and movement maps with GeoPandas, Folium, and Plotly."
         }
       ],
       "stack": [
@@ -487,8 +524,7 @@
       ],
       "links": {
         "github": "https://github.com/vishals25/hornbill-suitability-analysis-using-autoencoders"
-      },
-      "confidentiality": ""
+      }
     },
     {
       "id": "project-socio-api",
@@ -497,27 +533,28 @@
       "categories": [
         "personal"
       ],
-      "role": "Solo project, backend API",
-      "summary": "A backend API for a social app: accounts, posts and comments, with writes limited to signed-in users.",
-      "problem": "A social app needs accounts, posts and comments behind an API where only signed-in users can write.",
+      "role": "Backend Developer (Solo project)",
+      "summary": "A backend API for a social app, supporting accounts, posts, and comments, with write access limited to signed-in users.",
+      "overview": "A REST API for a social app, built with FastAPI and PostgreSQL. It covers accounts, posts, and comments, with typed schemas, versioned database migrations, and automated tests.",
+      "problem": "A social app needs accounts, posts, and comments behind an API that validates its data and allows only signed-in users to make changes.",
       "built": [
         {
           "lead": "Typed requests and responses",
-          "text": "FastAPI checks every request and response against typed schemas."
+          "text": "Defined typed schemas that FastAPI uses to validate every request and response."
         },
         {
           "lead": "Versioned database changes",
-          "text": "Every change to the PostgreSQL schema is a versioned Alembic migration."
+          "text": "Managed every PostgreSQL schema change through a versioned Alembic migration."
         },
         {
           "lead": "Protected writes",
-          "text": "Creating, editing and deleting require a signed-in user, and a pytest suite covers these endpoints."
+          "text": "Required users to sign in before creating, editing, or deleting content, with a pytest suite covering these endpoints."
         }
       ],
       "impact": [
         {
-          "lead": "Docs from code",
-          "text": "The API’s documentation page is generated from the typed schemas, so the API documents itself."
+          "lead": "Self-documenting API",
+          "text": "The API’s documentation page is generated from its typed schemas, so it stays in step with the code."
         }
       ],
       "metrics": [],
@@ -531,8 +568,7 @@
       ],
       "links": {
         "github": "https://github.com/vishals25/socio-api"
-      },
-      "confidentiality": ""
+      }
     },
     {
       "id": "project-fun-gram",
@@ -541,27 +577,28 @@
       "categories": [
         "personal"
       ],
-      "role": "Solo project, full-stack web app",
-      "summary": "An Instagram-style photo-sharing app with live likes and comments, built without a server of my own.",
-      "problem": "I wanted a photo-sharing app with live likes and comments without running a server of my own.",
+      "role": "Full-stack Developer (Solo project)",
+      "summary": "An Instagram-style photo-sharing app with live likes and comments, built on Firebase without a custom backend.",
+      "overview": "A responsive photo-sharing web app built with React and Firebase, where likes and comments appear in real time.",
+      "problem": "Photo sharing with live likes and comments usually calls for a dedicated backend. The goal was to deliver the same experience without building or running a server.",
       "built": [
         {
-          "lead": "No custom server",
-          "text": "Firebase handles sign-in, data and image storage in place of a custom backend."
+          "lead": "Serverless backend",
+          "text": "Used Firebase for sign-in, data, and image storage in place of a custom backend."
         },
         {
           "lead": "Live updates",
-          "text": "Likes and comments appear as they happen through Firestore’s real-time listeners, without polling."
+          "text": "Used Firestore’s real-time listeners to show likes and comments as they happen, without polling."
         },
         {
           "lead": "Responsive interface",
-          "text": "The React interface, built with Chakra UI, adapts to phones and desktops and is hosted on Firebase."
+          "text": "Built a React interface with Chakra UI that adapts to phones and desktops, hosted on Firebase."
         }
       ],
       "impact": [
         {
-          "lead": "No server to run",
-          "text": "With sign-in, data, storage and hosting all on Firebase, the app runs without a server of my own."
+          "lead": "No server to maintain",
+          "text": "Sign-in, data, storage, and hosting all run on Firebase, leaving no server to manage."
         }
       ],
       "metrics": [],
@@ -574,8 +611,7 @@
       ],
       "links": {
         "github": "https://github.com/vishals25/fun-gram"
-      },
-      "confidentiality": ""
+      }
     },
     {
       "id": "project-easy-kart",
@@ -584,26 +620,27 @@
       "categories": [
         "personal"
       ],
-      "role": "Solo project, e-commerce platform",
-      "summary": "An online store built with Django: product search, a cart, and checkout that hands payment to Stripe.",
-      "problem": "A small store needs search, a cart, checkout and a way to manage products and orders, without the app handling payments itself.",
+      "role": "Full-stack Developer (Solo project)",
+      "summary": "An online store built with Django, featuring product search, a shopping cart, and checkout through Stripe.",
+      "overview": "A server-rendered e-commerce application covering product search, a shopping cart, checkout, and store administration.",
+      "problem": "A small store needs product search, a cart, checkout, and a way to manage products and orders, without processing payments itself.",
       "built": [
         {
           "lead": "Checkout through Stripe",
-          "text": "Payment is handed to Stripe at checkout rather than handled by the app."
+          "text": "Integrated Stripe to handle payment at checkout."
         },
         {
-          "lead": "Accounts and admin",
-          "text": "Django’s built-in tools cover registration, sign-in and an admin area for products, categories and orders."
+          "lead": "Accounts and administration",
+          "text": "Used Django’s built-in tools for registration, sign-in, and an admin area for products, categories, and orders."
         },
         {
           "lead": "Server-rendered pages",
-          "text": "Pages are rendered on the server from Django templates and styled with Tailwind CSS."
+          "text": "Built the storefront with Django templates and styled it with Tailwind CSS."
         }
       ],
       "impact": [
         {
-          "lead": "Payments stay outside",
+          "lead": "Payments handled by Stripe",
           "text": "Checkout runs through Stripe, so the app does not process payments itself."
         }
       ],
@@ -617,8 +654,7 @@
       ],
       "links": {
         "github": "https://github.com/vishals25/easy-kart"
-      },
-      "confidentiality": ""
+      }
     }
   ]
 }

@@ -63,7 +63,7 @@ All text lives in `src/data/`. Edit the JSON and the page updates; no component 
 | `profile.json`        | Name, role, headline, summary, stack line, availability, links, resume file, GitHub username, optional `leetcode` URL and `contactFormEndpoint` |
 | `experience.json`     | Roles: company, title, `employment` (Full-time / Internship), period, summary, highlights, tech, optional `roles` (promotion timeline within one company) and `caseStudy` anchor |
 | `education.json`      | Degree, institution, period, CGPA               |
-| `projects.json`       | `filters` and the `projects` list: each has `kind`, `categories`, a one-sentence `summary` (shown on the card), `role`, `problem`, `built` and `impact` bullets (`lead` + `text`), `stack`, optional `metrics`, `pipeline` steps and `links` |
+| `projects.json`       | `filters` and the `projects` list: each has `kind`, `categories`, a one-sentence `summary` (shown on the card), `role`, `problem` (a string or a list of paragraphs), `built` and `impact` bullets (`lead` + `text`, or `lead` + a `points` list), `stack`, optional `title` (case-study heading), `overview` (like `problem`), `cardTags` (stack items shown on the card, default 4), `metrics`, `pipeline` steps and `links` |
 | `skills.json`         | Skill groups; items listed in `core` are highlighted |
 | `achievements.json`   | Publications / academic highlights              |
 | `certifications.json` | Certificates with issuer, date and verification link (empty link = plain text) |

@@ -3,121 +3,33 @@
   "groups": [
     {
       "label": "Languages",
-      "items": [
-        "Python",
-        "Ruby",
-        "JavaScript",
-        "TypeScript",
-        "SQL",
-        "C",
-        "R"
-      ],
+      "items": ["Python", "Ruby", "SQL", "TypeScript"],
       "core": ["Python", "Ruby", "SQL"]
     },
     {
       "label": "Backend",
-      "items": [
-        "Ruby on Rails",
-        "Django",
-        "FastAPI",
-        "Flask",
-        "Node.js",
-        "Sidekiq",
-        "SQLAlchemy",
-        "Alembic",
-        "REST APIs",
-        "RSpec",
-        "pytest"
-      ],
+      "items": ["Ruby on Rails", "Django", "FastAPI", "Sidekiq"],
       "core": ["Ruby on Rails", "Django", "FastAPI"]
     },
     {
       "label": "Frontend",
-      "items": [
-        "React",
-        "Ant Design",
-        "HTML & CSS",
-        "Tailwind CSS",
-        "Chakra UI",
-        "Flutter (mobile)",
-        "Streamlit"
-      ],
+      "items": ["React", "Tailwind CSS"],
       "core": ["React"]
     },
     {
-      "label": "Databases",
-      "items": [
-        "PostgreSQL",
-        "MySQL",
-        "SQLite",
-        "Redis",
-        "OpenSearch / Elasticsearch",
-        "Firestore",
-        "Chroma (vector DB)",
-        "Pinecone (vector DB)"
-      ],
+      "label": "Databases & search",
+      "items": ["PostgreSQL", "MySQL", "Redis", "OpenSearch"],
       "core": ["PostgreSQL"]
     },
     {
       "label": "AI and ML",
-      "items": [
-        "LangChain",
-        "RAG",
-        "Claude API",
-        "Ollama (local LLMs)",
-        "LLMs (Llama 2, Claude)",
-        "Model Context Protocol",
-        "Hugging Face",
-        "scikit-learn",
-        "TensorFlow / Keras",
-        "TensorFlow Lite",
-        "Autoencoders",
-        "YOLOv8 (computer vision)",
-        "LSTM (time-series)",
-        "SHAP",
-        "GeoPandas"
-      ],
-      "core": ["LangChain", "RAG", "Claude API", "scikit-learn"]
+      "items": ["RAG", "LangChain", "Claude API", "Ollama", "Model Context Protocol", "TensorFlow / Keras"],
+      "core": ["RAG", "LangChain", "Claude API"]
     },
     {
-      "label": "Cloud (AWS)",
-      "items": [
-        "EC2",
-        "S3",
-        "RDS",
-        "Elastic Load Balancing (ELB)",
-        "CloudFront",
-        "Auto Scaling"
-      ],
-      "core": ["EC2", "S3", "RDS"]
-    },
-    {
-      "label": "Infra & CI/CD",
-      "items": [
-        "Kubernetes",
-        "GitHub Actions",
-        "Docker Compose",
-        "Argo CD",
-        "Kustomize",
-        "Trivy",
-        "OpenVPN",
-        "DigitalOcean"
-      ],
-      "core": ["GitHub Actions"]
-    },
-    {
-      "label": "DevOps & tools",
-      "items": [
-        "Docker",
-        "Git",
-        "GitHub",
-        "GitLab",
-        "Azure DevOps",
-        "Jira",
-        "Firebase",
-        "Claude Code"
-      ],
-      "core": ["Docker", "Git"]
+      "label": "Cloud & DevOps",
+      "items": ["AWS (EC2, S3, RDS)", "Docker", "GitHub Actions", "Kubernetes"],
+      "core": ["AWS (EC2, S3, RDS)", "Docker", "GitHub Actions"]
     }
   ]
 }
