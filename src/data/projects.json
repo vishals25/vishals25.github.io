@@ -381,7 +381,7 @@
         "professional"
       ],
       "role": "Software Development Engineer (Intern to Full-time)",
-      "summary": "Redesigned the application journey for a pension platform, cutting partial and incomplete submissions by over 75%.",
+      "summary": "Redesigned the application journey for a pension platform, reducing partial and incomplete submissions.",
       "overview": "An enterprise platform through which thousands of pension fund members apply for pensions and register online. It consists of three Ruby on Rails applications in front of a legacy system of record.",
       "problem": [
         "Many pension applications were submitted partially or left incomplete, and edge cases in the application and registration flows needed resolving.",
@@ -408,7 +408,7 @@
       "impact": [
         {
           "lead": "Fewer incomplete submissions",
-          "text": "Reduced partial and incomplete submissions by over 75% through the redesigned flow."
+          "text": "Reduced partial and incomplete submissions through the redesigned flow."
         },
         {
           "lead": "Consistent registration data",
@@ -416,10 +416,6 @@
         }
       ],
       "metrics": [
-        {
-          "value": "75%+",
-          "label": "Fewer partial and incomplete submissions"
-        },
         {
           "value": "3",
           "label": "Ruby on Rails applications in the platform"

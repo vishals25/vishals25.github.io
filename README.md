@@ -32,7 +32,7 @@ keeps the root URL as `rel="canonical"`.
 ```
 index.html              SEO head (meta, Open Graph, JSON-LD placeholder), theme script, font preload, reveal/loader gates, static loading screen
 .env                    Public build settings: VITE_SITE_URL (overridden by the deploy workflow)
-public/                 Static files served as-is (photo + WebP, og-card.jpg, resume.pdf, icons; robots.txt,
+public/                 Static files served as-is (photo + WebP, og-photo.jpg, resume.pdf, icons; robots.txt,
                         sitemap.xml and site.webmanifest are templates filled in at build time)
 scripts/prerender.mjs   Post-build: prerender, JSON-LD, inline CSS, route pages, 404.html, URL templates
 src/
@@ -125,7 +125,7 @@ browser-only APIs (`window`, `sessionStorage`) during render. Read them in effec
 
 The same step replaces the JSON-LD placeholder in `index.html` with a graph built from `src/data`
 (`src/seo.js`), inlines the built stylesheet so first paint needs no extra request, and stamps
-today's date into `sitemap.xml`. Share previews use `public/og-card.jpg` (1200×630).
+today's date into `sitemap.xml`. Share previews use `public/og-photo.jpg` (1200×630) and the hero headline from `profile.json`.
 
 ## Loading screen
 
