@@ -13,11 +13,11 @@
         "highlights": [
           {
             "lead": "Production engineering",
-            "text": "Engineered and delivered production features for an enterprise Ruby on Rails pension platform, including cron job scheduling, MFA integration, and Ping Identity authentication workflows."
+            "text": "Engineered and delivered production features for an enterprise Ruby on Rails platform, including cron job scheduling, MFA integration, and Ping Identity authentication workflows."
           },
           {
             "lead": "Application flow improvements",
-            "text": "Redesigned parts of the pension application journey through targeted UX improvements, reducing partial and incomplete submissions."
+            "text": "Redesigned parts of the application journey through targeted UX improvements, reducing partial and incomplete submissions."
           },
           {
             "lead": "Data integrity",
@@ -25,7 +25,7 @@
           },
           {
             "lead": "Cross-domain experience",
-            "text": "Expanded my work across client platforms in microfinance lending, student housing, and legal technology, contributing to development, maintenance, and production support."
+            "text": "Expanded my work across multiple platforms and domains, contributing to development, maintenance, and production support."
           }
         ],
         "change": "Converted to full-time"
@@ -37,7 +37,7 @@
         "highlights": [
           {
             "lead": "Production bug fixes",
-            "text": "Investigated and resolved edge cases and functional issues in a large legacy pension application codebase."
+            "text": "Investigated and resolved edge cases and functional issues in a large legacy application codebase."
           },
           {
             "lead": "Docker migration",
@@ -51,7 +51,7 @@
         "change": "Joined as an intern"
       }
     ],
-    "summary": "Enterprise software development across pension administration, lending, student housing, and legal technology.",
+    "summary": "Enterprise software development across multiple domains.",
     "tech": [
       "Ruby on Rails",
       "PostgreSQL",
